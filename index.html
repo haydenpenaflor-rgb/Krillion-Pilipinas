@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123d70"><meta name="description" content="Krillion: Pilipinas — Filipino-themed rarity trivia. The more unexpected your valid answer, the more points you earn.">
-<title>Krillion: Pilipinas v1.1</title>
+<title>Krillion: Pilipinas v1.3</title>
 <style>
 :root{--navy:#102f56;--blue:#174b83;--blue2:#23669a;--red:#bd3440;--gold:#e7b94f;--gold2:#f6d98d;--cream:#fff8e9;--paper:#fffdf7;--ink:#192b3d;--muted:#6d7b86;--line:#e6d8bb;--green:#287c59;--shadow:0 18px 45px #17365418;--radius:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 8% 12%,#f6e6c7 0,transparent 28%),radial-gradient(circle at 92% 32%,#dce9ed 0,transparent 30%),#f7f3e9}
@@ -78,11 +78,62 @@ body.correct .timer-sun{animation:sunSpin .7s ease}
 .cinematic-skip{position:absolute;z-index:8;right:18px;bottom:18px;padding:11px 15px;border:1px solid #ffffff55;border-radius:999px;background:#080912bb;color:#fff;font-size:10px;font-weight:900;letter-spacing:.12em;backdrop-filter:blur(8px)}
 .cinematic.active .cinema-spotlight{animation:spotlightIn 1.8s .1s ease-out both}.cinematic.active .cinema-orbit{animation:orbitIn 1.5s .25s cubic-bezier(.16,1,.3,1) both}.cinematic.active .orbit-b{animation-delay:.45s}.cinematic.active .cinema-prelude{animation:copyRise .65s .35s ease-out both}.cinematic.active .cinema-symbol{animation:symbolImpact 1.05s .8s cubic-bezier(.12,1.5,.3,1) both}.cinematic.active .cinema-caption{animation:copyRise .6s 1.35s ease-out both}.cinematic.active .cinema-cardline{animation:copyRise .55s 1.75s ease-out both}.cinematic.active .cinematic-answer{animation:answerImpact .8s 1.95s cubic-bezier(.12,1.45,.25,1) both}.cinematic.active .cinematic-tier{animation:copyRise .6s 2.35s ease-out both}.cinematic.active .cinematic-points{animation:pointsBoom .8s 2.55s cubic-bezier(.12,1.6,.25,1) both}.cinematic.active .cinematic-stars-label{animation:copyRise .6s 3.15s ease-out both}.cinematic.active .cinema-sparks{animation:sparksBloom 2.5s 1s ease-out both}
 .cinematic[data-tier="uncommon"]{--tier-accent:#65e3c2;--tier-glow:#38d9ad88}.cinematic[data-tier="rare"]{--tier-accent:#70b9ff;--tier-glow:#398dff88}.cinematic[data-tier="epic"]{--tier-accent:#c18aff;--tier-glow:#a34fff99}.cinematic[data-tier="legendary"]{--tier-accent:#ff9b45;--tier-glow:#ff7a2499}.cinematic[data-tier="mythic"]{--tier-accent:#ffe28a;--tier-glow:#ffb82eaa}
-.cinematic[data-tier="common"]{--tier-accent:#f0c36c;--tier-glow:#df9d4388}.cinematic[data-tier="mythic"] .cinema-symbol{border:0;border-radius:0;box-shadow:none;font-size:clamp(120px,26vw,250px);text-shadow:0 0 28px #ffdf7a,0 0 90px #ff9d32;animation:mythicSun 2.2s .65s cubic-bezier(.12,.8,.2,1) both!important}.cinematic[data-tier="mythic"] .cinema-symbol:after{content:"★　★　★";position:absolute;top:-25%;font-size:clamp(18px,4vw,34px);letter-spacing:.8em;white-space:nowrap;opacity:0;animation:threeStars .7s 2.35s cubic-bezier(.15,1.6,.3,1) both}
+.cinematic[data-tier="common"]{--tier-accent:#f0c36c;--tier-glow:#df9d4388}.cinematic[data-tier="mythic"] .cinema-symbol{position:relative;border:0;border-radius:0;box-shadow:none;font-size:clamp(120px,26vw,250px);text-shadow:0 0 28px #ffdf7a,0 0 90px #ff9d32;animation:mythicSun 2.2s .65s cubic-bezier(.12,.8,.2,1) both!important}.cinematic[data-tier="mythic"] .cinema-symbol:after{content:"✦";position:absolute;left:50%;top:50%;width:1px;height:1px;color:transparent;font-size:clamp(16px,2.8vw,27px);text-shadow:-132px -72px 0 #fff1b2, -92px -112px 0 #ffe08a, -28px -139px 0 #fff7d6, 48px -132px 0 #ffe08a, 112px -96px 0 #fff7d6, 145px -35px 0 #ffe08a, 128px 42px 0 #fff1b2, -145px 22px 0 #ffe08a;opacity:0;animation:constellationBloom 1.25s 2.2s cubic-bezier(.15,1.5,.3,1) both;pointer-events:none}.cinematic[data-tier="mythic"] .cinema-symbol:before{content:"";position:absolute;left:50%;top:50%;width:clamp(290px,48vw,470px);height:clamp(210px,34vw,330px);border:1px solid #ffe7a255;border-radius:50%;transform:translate(-50%,-50%) rotate(-16deg);box-shadow:0 0 24px #ffce6644,inset 0 0 18px #ffce6622;opacity:0;animation:orbitBloom 1.2s 2.05s ease-out both;pointer-events:none}
 .cinematic[data-tier="common"] .cinema-symbol{border-radius:30%;transform:translateX(-100vw) rotate(-15deg)}
-@keyframes cinemaFadeIn{from{opacity:0}to{opacity:1}}@keyframes spotlightIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}@keyframes orbitIn{from{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-45deg)}to{opacity:.8;transform:translate(-50%,-50%) scale(1) rotate(0)}}@keyframes symbolImpact{0%{opacity:0;transform:scale(.25) rotate(-35deg);filter:blur(12px)}65%{opacity:1;transform:scale(1.12) rotate(5deg);filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes mythicSun{0%{opacity:0;transform:translateY(90px) scale(.25);filter:brightness(.4)}60%{opacity:1;transform:translateY(-8px) scale(1.08);filter:brightness(1.7)}100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}@keyframes threeStars{0%{opacity:0;transform:translateY(35px) scale(.2)}70%{opacity:1;transform:translateY(-5px) scale(1.2)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes copyRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes answerImpact{0%{opacity:0;transform:translateY(35px) scale(.72);filter:blur(9px)}70%{opacity:1;transform:translateY(-5px) scale(1.04);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes pointsBoom{0%{opacity:0;transform:scale(.35)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}@keyframes sparksBloom{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.2)}100%{opacity:.4;transform:scale(1.5)}}
-@media(max-width:600px){.cinema-stage{height:94vh;padding:12px}.cinematic-skip{bottom:12px;right:12px}.tier-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes cinemaFadeIn{from{opacity:0}to{opacity:1}}@keyframes spotlightIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}@keyframes orbitIn{from{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-45deg)}to{opacity:.8;transform:translate(-50%,-50%) scale(1) rotate(0)}}@keyframes symbolImpact{0%{opacity:0;transform:scale(.25) rotate(-35deg);filter:blur(12px)}65%{opacity:1;transform:scale(1.12) rotate(5deg);filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes mythicSun{0%{opacity:0;transform:translateY(90px) scale(.25);filter:brightness(.4)}60%{opacity:1;transform:translateY(-8px) scale(1.08);filter:brightness(1.7)}100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}@keyframes constellationBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(-35deg)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.22) rotate(12deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}@keyframes orbitBloom{0%{opacity:0;transform:translate(-50%,-50%) rotate(-38deg) scale(.65)}100%{opacity:.85;transform:translate(-50%,-50%) rotate(8deg) scale(1)}}@keyframes copyRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes answerImpact{0%{opacity:0;transform:translateY(35px) scale(.72);filter:blur(9px)}70%{opacity:1;transform:translateY(-5px) scale(1.04);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes pointsBoom{0%{opacity:0;transform:scale(.35)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}@keyframes sparksBloom{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.2)}100%{opacity:.4;transform:scale(1.5)}}
+@media(max-width:600px){.cinema-stage{height:94vh;padding:12px}.cinematic-skip{bottom:12px;right:12px}.tier-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.cinematic[data-tier="mythic"] .cinema-symbol:after{text-shadow:-78px -38px 0 #fff1b2,-54px -66px 0 #ffe08a,-16px -82px 0 #fff7d6,28px -78px 0 #ffe08a,66px -56px 0 #fff7d6,82px -18px 0 #ffe08a,72px 24px 0 #fff1b2,-82px 14px 0 #ffe08a}.cinematic[data-tier="mythic"] .cinema-symbol:before{width:clamp(245px,70vw,330px);height:clamp(170px,48vw,220px)}}
 @media(prefers-reduced-motion:reduce){.cinematic *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* v1.4 — living 2D rarity stage: entrance is only the beginning. */
+.cinematic .cinema-stage{will-change:transform}
+.cinematic .cinema-symbol{transform-origin:50% 55%;will-change:transform,filter}
+.cinematic .cinema-orbit{will-change:transform,opacity}
+.cinematic .cinematic-answer{will-change:transform}
+/* Common: a cheeky little bounce that settles into a breathing idle. */
+.cinematic[data-tier="common"].active .cinema-symbol{animation:commonHop .82s .8s cubic-bezier(.2,1.55,.35,1) both,commonIdle 2.6s 1.7s ease-in-out infinite!important}
+.cinematic[data-tier="common"].active .cinema-orbit{animation:orbitWobble 5s .8s ease-in-out infinite}
+/* Uncommon: a growing leaf / flame with a soft sway. */
+.cinematic[data-tier="uncommon"].active .cinema-symbol{animation:uncommonGrow 1.05s .8s cubic-bezier(.2,1.3,.3,1) both,leafSway 3.2s 1.9s ease-in-out infinite!important}
+.cinematic[data-tier="uncommon"].active .cinema-symbol:after{content:"✧";position:absolute;inset:-13%;border:2px solid currentColor;border-radius:48% 52% 46% 54%;opacity:.22;animation:leafPulse 3s 1.8s ease-in-out infinite;pointer-events:none}
+/* Rare: a gliding, bobbing current with a turning orbit. */
+.cinematic[data-tier="rare"].active .cinema-symbol{animation:rareGlide 1s .8s cubic-bezier(.16,1,.3,1) both,rareFloat 3.4s 1.8s ease-in-out infinite!important}
+.cinematic[data-tier="rare"].active .cinema-orbit{animation:rareOrbit 9s 1s linear infinite}
+/* Epic: a charged relic that compresses, rebounds, and hums. */
+.cinematic[data-tier="epic"].active .cinema-symbol{animation:epicCharge 1.15s .8s cubic-bezier(.18,1.6,.32,1) both,epicHum 2.2s 2s ease-in-out infinite!important}
+.cinematic[data-tier="epic"].active .cinema-orbit{border-style:dotted;animation:epicOrbit 7s 1.2s linear infinite}
+/* Legendary: a proud rising flame with layered, independent rocking. */
+.cinematic[data-tier="legendary"].active .cinema-symbol{animation:legendRise 1.3s .8s cubic-bezier(.16,1.4,.3,1) both,legendaryFlare 2.8s 2.1s ease-in-out infinite!important}
+.cinematic[data-tier="legendary"].active .cinema-orbit{animation:legendOrbit 11s 1.2s linear infinite}
+/* Mythic: the sun keeps breathing; its constellation and halo move independently. */
+.cinematic[data-tier="mythic"].active .cinema-symbol{animation:mythicSun 2.2s .65s cubic-bezier(.12,.8,.2,1) both,mythicBreath 4.2s 2.85s ease-in-out infinite!important}
+.cinematic[data-tier="mythic"].active .cinema-symbol:after{animation:constellationBloom 1.25s 2.2s cubic-bezier(.15,1.5,.3,1) both,starTwinkle 3.8s 3.45s ease-in-out infinite!important}
+.cinematic[data-tier="mythic"].active .cinema-symbol:before{animation:orbitBloom 1.2s 2.05s ease-out both,mythicOrbit 16s 3.3s linear infinite!important}
+/* Secondary reactions: the answer and score respond to the symbol's impact. */
+.cinematic.active .cinematic-answer{animation:answerImpact .8s 1.95s cubic-bezier(.12,1.45,.25,1) both,answerAlive 3.8s 2.9s ease-in-out infinite}
+.cinematic.active .cinematic-points{animation:pointsBoom .8s 2.55s cubic-bezier(.12,1.6,.25,1) both,pointsAlive 2.6s 3.35s ease-in-out infinite}
+@keyframes commonHop{0%{opacity:0;transform:translateY(55px) scale(.45,.65) rotate(-18deg)}48%{opacity:1;transform:translateY(-13px) scale(1.13,.86) rotate(7deg)}68%{transform:translateY(5px) scale(.92,1.08) rotate(-3deg)}84%{transform:translateY(-3px) scale(1.03,.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes commonIdle{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}35%{transform:translateY(-5px) rotate(2deg) scale(1.025,.98)}70%{transform:translateY(1px) rotate(-1deg) scale(.985,1.02)}}
+@keyframes orbitWobble{0%,100%{transform:translate(-50%,-50%) rotate(-5deg) scale(1)}50%{transform:translate(-50%,-50%) rotate(5deg) scale(1.04)}}
+@keyframes uncommonGrow{0%{opacity:0;transform:scale(.25,.5) rotate(-18deg)}55%{opacity:1;transform:scale(1.12,1.12) rotate(7deg)}78%{transform:scale(.94,1.04) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes leafSway{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(4deg) translateY(-7px)}}
+@keyframes leafPulse{0%,100%{transform:scale(.94) rotate(-8deg);opacity:.12}50%{transform:scale(1.08) rotate(8deg);opacity:.38}}
+@keyframes rareGlide{0%{opacity:0;transform:translate(-65px,28px) scale(.65) rotate(-24deg)}65%{opacity:1;transform:translate(8px,-5px) scale(1.08) rotate(5deg)}100%{opacity:1;transform:translate(0) scale(1) rotate(0)}}
+@keyframes rareFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes rareOrbit{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes epicCharge{0%{opacity:0;transform:scale(.2) rotate(-50deg)}45%{opacity:1;transform:scale(1.18,.82) rotate(12deg)}68%{transform:scale(.9,1.12) rotate(-5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes epicHum{0%,100%{transform:scale(1) rotate(-1deg);filter:brightness(1)}50%{transform:scale(1.045) rotate(1deg);filter:brightness(1.18)}}
+@keyframes epicOrbit{from{transform:translate(-50%,-50%) rotate(0) scale(.96)}to{transform:translate(-50%,-50%) rotate(-360deg) scale(1.04)}}
+@keyframes legendRise{0%{opacity:0;transform:translateY(75px) scale(.55,.7)}50%{opacity:1;transform:translateY(-14px) scale(1.12,1.12)}72%{transform:translateY(4px) scale(.96,1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes legendaryFlare{0%,100%{transform:translateY(0) scale(1) rotate(-1deg);filter:brightness(1)}45%{transform:translateY(-8px) scale(1.055,.97) rotate(1deg);filter:brightness(1.22)}75%{transform:translateY(-3px) scale(.99,1.035)}}
+@keyframes legendOrbit{from{transform:translate(-50%,-50%) rotate(0) scale(1)}to{transform:translate(-50%,-50%) rotate(360deg) scale(1)}}
+@keyframes mythicBreath{0%,100%{transform:translateY(0) scale(1);filter:brightness(1)}50%{transform:translateY(-7px) scale(1.045);filter:brightness(1.22)}}
+@keyframes mythicOrbit{from{transform:translate(-50%,-50%) rotate(8deg) scale(1)}to{transform:translate(-50%,-50%) rotate(368deg) scale(1)}}
+@keyframes starTwinkle{0%,100%{opacity:.78;filter:brightness(1)}25%{opacity:1;filter:brightness(1.8)}60%{opacity:.65;filter:brightness(1.1)}}
+@keyframes answerAlive{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.006)}}
+@keyframes pointsAlive{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media(max-width:600px){.cinematic .cinema-stage{padding:10px}.cinematic .cinema-symbol{margin:12px auto 8px}.cinematic.active .cinematic-answer{animation:answerImpact .8s 1.95s cubic-bezier(.12,1.45,.25,1) both,answerAlive 4.2s 2.9s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.cinematic.active .cinema-symbol,.cinematic.active .cinema-symbol:before,.cinematic.active .cinema-symbol:after,.cinematic.active .cinema-orbit,.cinematic.active .cinematic-answer,.cinematic.active .cinematic-points{animation:none!important;transform:none!important;filter:none!important}}
+
 </style>
 </head>
 <body>
@@ -96,9 +147,9 @@ body.correct .timer-sun{animation:sunSpin .7s ease}
  <div class="section-head"><div><div class="eyebrow">YOUR RECORDS</div><h3>Your points</h3></div><button class="soft-btn" id="achieveBtn" type="button">Achievements</button></div>
  <div class="stats-grid"><div class="stat"><small>PERSONAL BEST</small><strong id="bestScore">0</strong></div><div class="stat"><small>GAMES COMPLETED</small><strong id="played">0</strong></div><div class="stat"><small>TOTAL POINTS</small><strong id="totalScore">0</strong></div></div><div class="local-note">Records are saved on this device only. Scores are not shared online yet. Rarity is a provisional estimate until enough player data is available.</div>
  <div class="section-head"><div><div class="eyebrow">RARITY TIERS</div><h3>The rarer the answer, the higher the points</h3></div></div><div class="tier-strip" id="tierGuide"></div>
- <div class="footer">A game celebrating the <strong>language, history, culture, and diversity</strong> of the Philippines.<br>KRILLION: PHILIPPINES · LOCAL BUILD v1.1</div>
+ <div class="footer">A game celebrating the <strong>language, history, culture, and diversity</strong> of the Philippines.<br>KRILLION: PHILIPPINES · LOCAL BUILD v1.3</div>
 </section>
-<section id="game" class="screen"><div class="panel game-panel"><div class="game-top"><div class="round-label" id="roundLabel">QUESTION 1 / 7</div><div class="timer-box"><div class="timer-sun" id="timerSun">☀</div><div class="timer" id="timer">25s</div></div><div class="score-box">POINTS <strong id="score">0</strong></div></div><div class="progress"><i id="timebar"></i></div><div class="question-frame"><div class="correct-burst" id="correctBurst" aria-hidden="true"></div><div class="category-tag" id="qcat">FOOD</div><h2 id="question">...</h2><p class="question-tip" id="questionTip">Think beyond the obvious. What valid answer might surprise other players?</p></div><div class="answer-row"><input id="answer" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" maxlength="70" placeholder="Enter your answer..." aria-label="Enter your answer"><button class="submit-btn" id="submitBtn" type="button">SUBMIT</button></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="rarity-reveal" id="rarityReveal" aria-live="polite" aria-hidden="true"><div class="reveal-kicker">YOU FOUND ONE!</div><div class="reveal-answer" id="revealAnswer"></div><div class="reveal-tier" id="revealTier"></div><div class="reveal-points" id="revealPoints"></div><div class="reveal-note" id="revealNote">Rarity is currently a curated estimate, not live global player data.</div></div><div class="game-bottom"><button class="back-btn" id="quitBtn" type="button">← Back to Home</button><span class="rule-note" id="ruleNote">Wrong answer: lose 1 second.</span></div><div class="answer-note" id="answerNote">Only one correct answer counts per question. You can try again after an incorrect answer, but the timer penalty applies.</div></div></section>
+<section id="game" class="screen"><div class="panel game-panel"><div class="game-top"><div class="round-label" id="roundLabel">QUESTION 1 / 7</div><div class="timer-box"><div class="timer-sun" id="timerSun">☀</div><div class="timer" id="timer">25s</div></div><div class="score-box">POINTS <strong id="score">0</strong></div></div><div class="progress"><i id="timebar"></i></div><div class="question-frame"><div class="correct-burst" id="correctBurst" aria-hidden="true"></div><div class="category-tag" id="qcat">FOOD</div><h2 id="question">...</h2><p class="question-tip" id="questionTip">Think beyond the obvious. What valid answer might surprise other players?</p></div><div class="answer-row"><input id="answer" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" maxlength="70" placeholder="Enter your answer..." aria-label="Enter your answer"><button class="submit-btn" id="submitBtn" type="button">SUBMIT</button></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="rarity-reveal" id="rarityReveal" aria-live="polite" aria-hidden="true"><div class="reveal-kicker">YOU FOUND ONE!</div><div class="reveal-answer" id="revealAnswer"></div><div class="reveal-tier" id="revealTier"></div><div class="reveal-points" id="revealPoints"></div><div class="reveal-note" id="revealNote">Rarity is a provisional curated estimate, not measured global answer frequency.</div></div><div class="game-bottom"><button class="back-btn" id="quitBtn" type="button">← Back to Home</button><span class="rule-note" id="ruleNote">Wrong answer: lose 1 second.</span></div><div class="answer-note" id="answerNote">Only one correct answer counts per question. You can try again after an incorrect answer, but the timer penalty applies.</div></div></section>
 <section id="results" class="screen"><div class="panel result-panel"><div class="result-head"><span class="result-stamp" id="resultStamp">YOUR RESULTS</span><h2 id="resultTitle">Well played!</h2><div class="final-score" id="finalScore">0</div><div class="eyebrow">POINTS</div><p class="result-sub" id="resultCaption"></p></div><div class="result-list" id="resultList"></div><div class="result-actions"><button class="primary-btn" id="shareBtn" type="button">SHARE RESULTS</button><button class="secondary-btn" id="againBtn" type="button">PLAY PRACTICE AGAIN</button><button class="secondary-btn" id="homeBtn" type="button">BACK TO HOME</button></div></div></section>
 </main>
 
@@ -171,14 +222,55 @@ const BANK = [
 {"c": "Aliwan", "q": "Name a Filipino singer.", "a": ["regine velasquez", "sarah geronimo", "gary valenciano", "lea salonga", "apl de ap", "ariel rivera", "jaya", "bamboo", "moira dela torre", "ben&ben", "zack tabudlo", "juan karlos", "kz tandingan", "yeng constantino", "freddie aguilar", "rachel ann go", "martin nievera", "kitchie nadal", "rico blanco"], "rar": ["rachel ann go", "kitchie nadal", "rico blanco"]},
 {"c": "Aliwan", "q": "Name a Filipino television show.", "a": ["eat bulaga", "it's showtime", "bubble gang", "pepito manaloto", "encantadia", "mara clara", "be careful with my heart", "ang probinsyano", "batang quiapo", "voltes v", "wowowin", "family feud philippines", "pinoy big brother", "the voice philippines", "your face sounds familiar"], "rar": ["bubble gang", "pepito manaloto", "be careful with my heart"]},
 {"c": "Palakasan", "q": "Name a sport popular in the Philippines.", "a": ["basketball", "volleyball", "boxing", "badminton", "football", "soccer", "taekwondo", "arnis", "karate", "billiards", "chess", "weightlifting", "gymnastics", "futsal", "sepak takraw", "dragon boat", "rowing", "cycling", "motocross"], "rar": ["sepak takraw", "arnis", "dragon boat"]},
-{"c": "Palakasan", "q": "Name a Filipino basketball player.", "a": ["jordan clarkson", "jayson tatum", "june mar fajardo", "james yap", "japeth aguilar", "kobe paras", "kai sotto", "rhenz abando", "karl tamayo", "g ilas", "ginebra", "james harden", "kief ravena", "thirdy ravena", "scottie thompson", "mark barocca", "alvin patrimonio"], "rar": ["rhenz abando", "karl tamayo", "mark barocca"]},
+{"c": "Palakasan", "q": "Name a Filipino basketball player.", "a": ["jordan clarkson", "june mar fajardo", "james yap", "japeth aguilar", "kobe paras", "kai sotto", "rhenz abando", "karl tamayo", "kiefer ravena", "thirdy ravena", "scottie thompson", "mark barocca", "alvin patrimonio"], "rar": ["rhenz abando", "karl tamayo", "mark barocca"]},
 {"c": "Mitolohiya", "q": "Name a creature from Philippine folklore.", "a": ["aswang", "manananggal", "tikbalang", "kapre", "duwende", "diwata", "engkanto", "tiyanak", "sigbin", "bungisngis", "batibat", "wak wak", "mangkukulam", "sirena", "berbalang", "nuno sa punso", "white lady", "Santelmo", "tamawo", "sarimanok"], "rar": ["berbalang", "tamawo", "sarimanok"]},
 {"c": "Everyday Life", "q": "Name something you might see at a Filipino sari-sari store.", "a": ["soft drinks", "cigarettes", "instant noodles", "canned sardines", "coffee sachet", "shampoo sachet", "detergent sachet", "candies", "ice candy", "load", "mobile load", "rice", "eggs", "bread", "biscuits", "soap", "toothpaste", "soy sauce", "vinegar", "snacks"], "rar": ["shampoo sachet", "detergent sachet", "ice candy"]},
 {"c": "Everyday Life", "q": "Name something a Filipino household might keep near the front door.", "a": ["slippers", "walis tingting", "walis tambo", "payong", "doormat", "tabo", "tsinelas", "shoe rack", "plant", "santo niño", "rosary", "helmet", "broom", "water jug", "bench"], "rar": ["walis tingting", "santo niño", "tabo"]},
 {"c": "Everyday Life", "q": "Name a common Filipino form of public transportation.", "a": ["jeepney", "tricycle", "bus", "uv express", "fx", "pedicab", "motorela", "habal habal", "e jeep", "modern jeepney", "train", "lrt", "mrt", "padyak", "kalesa", "bangka"], "rar": ["motorela", "padyak", "kalesa"]},
 {"c": "Everyday Life", "q": "Name something people commonly bring to a Filipino fiesta.", "a": ["lechon", "pancit", "lumpia", "soft drinks", "rice", "fruit salad", "spaghetti", "fried chicken", "kakanin", "puto", "biko", "suman", "cake", "menudo", "kaldereta", "adobo", "embutido", "ice"], "rar": ["kakanin", "embutido", "suman"]},
 {"c": "Wika", "q": "Name a Filipino expression used to show respect.", "a": ["po", "opo", "mano po", "salamat po", "pasensya na po", "excuse me po", "makikiraan po", "tao po", "good morning po", "kumusta po"], "rar": ["makikiraan po", "pasensya na po", "tao po"]},
-{"c": "Wika", "q": "Name a Philippine language spoken in Mindanao.", "a": ["maranao", "maguindanaon", "tausug", "chavacano", "yakan", "sama", "badjao", "teduray", "mandaya", "subanen", "surigaonon", "butuanon", "kamayo", "hiligaynon", "cebuano"], "rar": ["kamayo", "teduray", "subanen"]}
+{"c": "Wika", "q": "Name a Philippine language spoken in Mindanao.", "a": ["maranao", "maguindanaon", "tausug", "chavacano", "yakan", "sama", "badjao", "teduray", "mandaya", "subanen", "surigaonon", "butuanon", "kamayo", "hiligaynon", "cebuano"], "rar": ["kamayo", "teduray", "subanen"]},
+ {c:'Heograpiya',q:'Name a mountain range in the Philippines.',a:['sierra madre', 'cordillera central', 'caraballo mountains', 'zambales mountains', 'sierra madre range', 'central cordillera', 'cordillera central'],rar:['sierra madre']},
+ {c:'Heograpiya',q:'Name a lake in the Philippines.',a:['laguna de bay', 'lake lanao', 'taal lake', 'lake mainit', 'lake sebu', 'naujan lake', 'lake wood', 'balinsasayao twin lakes', 'buhi lake', 'pinatubo crater lake'],rar:['laguna de bay']},
+ {c:'Heograpiya',q:'Name a major river in the Philippines.',a:['cagayan river', 'agusan river', 'rio grande de mindanao', 'mindanao river', 'pampanga river', 'pasig river', 'agno river', 'abra river', 'bicol river', 'marikina river'],rar:['cagayan river']},
+ {c:'Heograpiya',q:'Name a waterfall in the Philippines.',a:['pagsanjan falls', 'maria cristina falls', 'tinuy an falls', 'kawasan falls', 'asik asik falls', 'aliwagwag falls', 'ditumabo falls', 'limunsudan falls', 'kaparkan falls', 'merloquet falls'],rar:['pagsanjan falls']},
+ {c:'Heograpiya',q:'Name a mountain in the Cordillera region.',a:['mount pulag', 'mount tabayoc', 'mount amuyao', 'mount kalawitan', 'mount data', 'mount santo thomas', 'mount ulap', 'mount napulauan'],rar:['mount pulag']},
+ {c:'Heograpiya',q:'Name a city in Luzon outside Metro Manila.',a:['baguio', 'dagupan', 'vigan', 'laoag', 'tuguegarao', 'legazpi', 'naga', 'lucena', 'batangas city', 'olongapo', 'angeles city', 'san fernando pampanga', 'cabanatuan', 'balanga', 'sorsogon city'],rar:['baguio']},
+ {c:'Heograpiya',q:'Name a city in the Bicol Region.',a:['legazpi city', 'naga city', 'iriga city', 'tabaco city', 'ligao city', 'sorsogon city', 'masbate city'],rar:['legazpi city']},
+ {c:'Heograpiya',q:'Name an island in the Sulu Archipelago.',a:['jolo', 'tawi tawi island', 'bongao island', 'siasi island', 'pangutaran island', 'tapul island', 'sibutu island'],rar:['jolo']},
+ {c:'Heograpiya',q:'Name a protected natural area in the Philippines.',a:['tubbataha reefs natural park', 'puerto princesa subterranean river national park', 'mt apo natural park', 'mt kitanglad range natural park', 'hundred islands national park', 'northern sierra madre natural park', 'siargao islands protected landscape and seascape', 'agusan marsh wildlife sanctuary'],rar:['tubbataha reefs natural park']},
+ {c:'Kalikasan',q:'Name a bird native to the Philippines.',a:['philippine eagle', 'maya', 'palawan peacock pheasant', 'philippine cockatoo', 'zebra dove', 'bleeding heart pigeon', 'rufous hornbill', 'philippine duck', 'flame-breasted fruit dove', 'celestial monarch'],rar:['philippine eagle']},
+ {c:'Kalikasan',q:'Name a marine mammal found in Philippine waters.',a:['dugong', 'spinner dolphin', 'bottlenose dolphin', 'humpback whale', 'melon headed whale', 'false killer whale', 'pygmy sperm whale', 'rough toothed dolphin'],rar:['dugong']},
+ {c:'Kalikasan',q:'Name a mangrove species found in the Philippines.',a:['bakawan', 'api api', 'pototan', 'pagatpat', 'nipa', 'bungalon', 'langarai', 'tangal', 'tabigi'],rar:['bakawan']},
+ {c:'Kalikasan',q:'Name a native tree of the Philippines.',a:['narra', 'molave', 'kamagong', 'yakal', 'apitong', 'tindalo', 'ipil', 'dao', 'bani', 'dita', 'kalantas', 'akle'],rar:['narra']},
+ {c:'Kultura',q:'Name a traditional Filipino folk dance.',a:['tinikling', 'singkil', 'maglalatik', 'pandanggo sa ilaw', 'itik itik', 'kuratsa', 'binasuan', 'subli', 'sayaw sa bangko', 'pantomina', 'surtido', 'kinaransa'],rar:['tinikling']},
+ {c:'Kultura',q:'Name a traditional textile or weaving tradition in the Philippines.',a:['inabel', 't nalak', 'tboli t nalak', 'piña cloth', 'jusi', 'abel iloko', 'yakan weaving', 'ikat', 'malong', 'patadyong', 'binakol'],rar:['inabel']},
+ {c:'Kultura',q:'Name a traditional Filipino musical instrument.',a:['kulintang', 'kubing', 'gangsa', 'dabakan', 'agung', 'kudyapi', 'gabbang', 'palendag', 'tongali', 'bandurria', 'octavina', 'rondalla'],rar:['kulintang']},
+ {c:'Kultura',q:'Name a traditional Filipino house or architectural style.',a:['bahay kubo', 'bahay na bato', 'torogan', 'ivatan house', 'ifugao bale', 'maranao torogan', 'nipa hut'],rar:['bahay kubo']},
+ {c:'Kultura',q:'Name a Filipino art or craft tradition.',a:['paete woodcarving', 'capiz shell craft', 'abel weaving', 'pabalat', 'bulul carving', 'okir carving', 'vigan pottery', 'puni', 'taka papier mache'],rar:['paete woodcarving']},
+ {c:'Kultura',q:'Name a traditional Filipino courtship or serenade practice.',a:['harana', 'paninilbihan', 'balak', 'kundiman', 'ligaw'],rar:['harana']},
+ {c:'Kasaysayan',q:'Name a Philippine reform or revolutionary movement or organization.',a:['katipunan', 'la liga filipina', 'propaganda movement', 'republica ng katagalugan'],rar:['katipunan']},
+ {c:'Kasaysayan',q:'Name a woman who played a role in Philippine history.',a:['melchora aquino', 'gregoria de jesus', 'gabriela silang', 'teresa magbanua', 'agueda kahabagan', 'marina dizon'],rar:['melchora aquino']},
+ {c:'Kasaysayan',q:'Name a president of the Philippines.',a:['emilio aguinaldo', 'manuel quezon', 'jose p laurel', 'sergio osmena', 'manuel roxas', 'elpidio quirino', 'ramon magsaysay', 'carlos p garcia', 'diosdado macapagal', 'ferdinand marcos', 'corazon aquino', 'fidel v ramos', 'joseph estrada', 'gloria macapagal arroyo', 'benigno aquino iii', 'rodrigo duterte', 'ferdinand marcos jr'],rar:['emilio aguinaldo']},
+ {c:'Kasaysayan',q:'Name a Filipino national artist or writer.',a:['nick joaquin', 'f sionil jose', 'virgilio almario', 'bienvenido lumbera', 'edith tiempo', 'alejandro roces', 'lazaro francisco', 'amado hernandez', 'francisco balagtas', 'jose garcia villa'],rar:['nick joaquin']},
+ {c:'Kasaysayan',q:'Name a historic fort or defensive structure in the Philippines.',a:['fort santiago', 'fort san pedro', 'fort del pilar', 'fuerte de san jose', 'corregidor', 'cuartel de santo domingo'],rar:['fort santiago']},
+ {c:'Kasaysayan',q:'Name a Philippine historical event or uprising.',a:['philippine revolution', 'cry of pugad lawin', 'battle of mactan', 'cavite mutiny', 'philippine american war', 'people power revolution', 'basi revolt', 'dagohoy rebellion', 'silang revolt', 'colorum uprising'],rar:['philippine revolution']},
+ {c:'Wika',q:'Name a language spoken in the Cordillera region.',a:['kankanaey', 'ibaloi', 'ifugao', 'kalinga', 'isnag', 'bontoc', 'itneg', 'gaddang'],rar:['kankanaey']},
+ {c:'Wika',q:'Name a language spoken in the Zamboanga Peninsula or Sulu area.',a:['chavacano', 'tausug', 'yakan', 'sama', 'subanen', 'badjao', 'sama dilaut'],rar:['chavacano']},
+ {c:'Wika',q:'Name a Philippine writing script.',a:['baybayin', 'kulitan', 'hanunoo', 'buhid', 'tagbanwa', 'palaw an script', 'eskayan'],rar:['baybayin']},
+ {c:'Wika',q:'Name a Filipino word borrowed from Spanish.',a:['mesa', 'silya', 'bintana', 'kutsara', 'tinidor', 'sapatos', 'kamiseta', 'kuwento', 'oras', 'sibuyas', 'keso'],rar:['mesa']},
+ {c:'Pagkain',q:'Name a Filipino dish associated with Bicol.',a:['bicol express', 'laing', 'pinangat', 'kinunot', 'sinapot', 'kandingga', 'natong'],rar:['bicol express']},
+ {c:'Pagkain',q:'Name a Filipino dish associated with Ilocos.',a:['bagnet', 'pinakbet', 'poqui poqui', 'dinakdakan', 'igado', 'vigan longganisa', 'ilocos empanada', 'dinengdeng'],rar:['bagnet']},
+ {c:'Pagkain',q:'Name a Filipino dish associated with Mindanao.',a:['piaparan', 'pastil', 'satti', 'chicken piyanggang', 'tiyula itum', 'piyanggang manok', 'sinuglaw', ],rar:['piaparan']},
+ {c:'Pagkain',q:'Name a Filipino dish associated with the Visayas.',a:['chicken inasal', 'la paz batchoy', 'kansi', 'pancit molo', 'binagol', 'moron', 'piaya', 'cebu lechon', 'puso'],rar:['chicken inasal']},
+ {c:'Pagkain',q:'Name a Filipino rice cake or kakanin.',a:['bibingka', 'puto bumbong', 'kutsinta', 'suman', 'biko', 'sapin sapin', 'palitaw', 'espasol', 'tikoy', 'cassava cake', 'maja blanca', 'pichi pichi', 'ukoy'],rar:['bibingka']},
+ {c:'Pagkain',q:'Name a Filipino souring ingredient used in cooking.',a:['sampalok', 'kamias', 'kalamansi', 'batuan', 'bayabas', 'santol', 'green mango'],rar:['sampalok']},
+ {c:'Palakasan',q:'Name a Filipino Olympic gold medalist.',a:['hidilyn diaz', 'carlos yulo'],rar:['hidilyn diaz']},
+ {c:'Palakasan',q:'Name a Filipino boxer.',a:['manny pacquiao', 'nonito donaire', 'donnie nietes', 'gabriel elorde', 'milan melindo', 'nesthy petecio'],rar:['manny pacquiao']},
+ {c:'Aliwan',q:'Name a Filipino television variety or noontime show.',a:['eat bulaga', 'its showtime', 'wowowin', 'asap natin to', 'sunday noontime live', 'family feud philippines'],rar:['eat bulaga']},
+ {c:'Aliwan',q:'Name a Filipino singer or OPM solo artist.',a:['regine velasquez', 'gary valenciano', 'lea salonga', 'rachel alejandro', 'sarah geronimo', 'moira dela torre', 'bamboo', 'zack tabudlo', ],rar:['regine velasquez']},
+ {c:'Mitolohiya',q:'Name a diwata, spirit, or supernatural being from Philippine folklore.',a:['diwata', 'kapre', 'tikbalang', 'manananggal', 'aswang', 'duwende', 'engkanto', 'tiyanak', 'mangkukulam', 'mambabarang', 'sigbin', 'batibat'],rar:['diwata']},
+ {c:'Pang-araw-araw',q:'Name a common item used during a Filipino household celebration.',a:['monobloc chair', 'plastic table cover', 'rice cooker', 'thermos', 'disposable plate', 'paper cup', 'karaoke machine', 'videoke microphone', 'electric fan', 'food warmer'],rar:['monobloc chair']}
 ];
 
 /* v1.0: English-first interface with Filipino cultural content */
@@ -216,6 +308,9 @@ function addExtraAnswers(){
 }
 
 addExtraAnswers();
+// Canonical category IDs keep old imported questions discoverable by the visible filters.
+for(const q of BANK){if(q.c==="Everyday Life")q.c="Pang-araw-araw";}
+BANK.forEach((q,i)=>{q.id=q.id||`q-${i+1}`;});
 const CATS=["All","Pagkain","Heograpiya","Kasaysayan","Kultura","Aliwan","Kalikasan","Palakasan","Wika","Mitolohiya","Pang-araw-araw"];
 const TIERS=[
  {name:"COMMON",points:10,desc:"Jeepney · the everyday classic",symbol:"🛺",caption:"THE STREETS COME ALIVE",tag:"A FAMILIAR FIND"},
@@ -223,10 +318,10 @@ const TIERS=[
  {name:"RARE",points:35,desc:"Kulintang · a resonant discovery",symbol:"♫",caption:"AN ECHO THROUGH THE ISLANDS",tag:"A RARE DISCOVERY"},
  {name:"EPIC",points:60,desc:"Mayon · power awakens",symbol:"🌋",caption:"THE EARTH AWAKENS",tag:"AN EPIC FIND"},
  {name:"LEGENDARY",points:100,desc:"Sarimanok · a legendary spirit",symbol:"🪽",caption:"A LEGEND TAKES FLIGHT",tag:"A LEGENDARY FIND"},
- {name:"MYTHIC",points:150,desc:"Sunrise · three stars",symbol:"☀",caption:"THE DAWN OF A NEW LEGEND",tag:"A ONCE-IN-A-LIFETIME FIND"}
+ {name:"MYTHIC",points:150,desc:"Sunrise · a constellation of stars",symbol:"☀",caption:"THE DAWN OF A NEW LEGEND",tag:"A ONCE-IN-A-LIFETIME FIND"}
 ];
 const $=id=>document.getElementById(id);let selected="All",mode="daily",pool=[],idx=0,score=0,timeLeft=25,timerId=null,results=[],soundOn=true,locked=false,wrongCount=0,toastTimer=null,language=localStorage.getItem("krillion_language")==="tl"?"tl":"en";
-const COPY={en:{soundOn:"♫ SOUND: ON",soundOff:"♫ SOUND: OFF",records:"Records",heroTop:"✦ THE PLAZA · PHILIPPINES ✦",heroTitle:"Being correct is only the beginning.<br>Think beyond the obvious.",heroDesc:"Answer questions about the Philippines. Unexpected valid answers earn more points.",daily:"Daily Challenge",practice:"Practice",barkada:"Barkada",chooseGame:"CHOOSE YOUR GAME",ready:"Ready to play?",chooseCategory:"CHOOSE A CATEGORY",discover:"Discover the Philippines",yourRecords:"YOUR RECORDS",yourPoints:"Your points",rarity:"RARITY TIERS",rarityDesc:"The rarer the answer, the higher the points",submit:"SUBMIT",placeholder:"Enter your answer...",tip:"Think beyond the obvious. What valid answer might surprise other players?",wrong:"NOT QUITE! TRY AGAIN.",wrongTimed:"NOT QUITE! −1 SECOND",correct:"CORRECT ANSWER!",enter:"Enter an answer first.",back:"← Back to Home",timePenalty:"Wrong answer: lose 1 second.",practiceRule:"Practice mode: no timer and no penalty for incorrect answers."},tl:{soundOn:"♫ TUNOG: ON",soundOff:"♫ TUNOG: OFF",records:"Mga Rekord",heroTop:"✦ ANG PLAZA · PILIPINAS ✦",heroTitle:"Simula pa lang ang pagiging tama.<br>Mag-isip nang lampas sa karaniwan.",heroDesc:"Sagutin ang mga tanong tungkol sa Pilipinas. Mas maraming puntos ang hindi pangkaraniwang tamang sagot.",daily:"Araw-araw na Hamon",practice:"Ensayo",barkada:"Barkada",chooseGame:"PUMILI NG LARO",ready:"Handa ka na bang maglaro?",chooseCategory:"PUMILI NG KATEGORYA",discover:"Tuklasin ang Pilipinas",yourRecords:"IYONG MGA REKORD",yourPoints:"Iyong mga puntos",rarity:"ANTAS NG RARETY",rarityDesc:"Mas bihira ang sagot, mas mataas ang puntos",submit:"IPASA",placeholder:"Ilagay ang sagot...",tip:"Mag-isip nang lampas sa karaniwan. Anong tamang sagot ang maaaring ikagulat ng iba?",wrong:"HINDI PA! SUBUKAN MULI.",wrongTimed:"HINDI PA! −1 SEGUNDO",correct:"TAMANG SAGOT!",enter:"Maglagay muna ng sagot.",back:"← Bumalik sa Simula",timePenalty:"Maling sagot: bawas 1 segundo.",practiceRule:"Ensayo: walang oras at walang bawas sa maling sagot."}};
+const COPY={en:{soundOn:"♫ SOUND: ON",soundOff:"♫ SOUND: OFF",records:"Records",heroTop:"✦ THE PLAZA · PHILIPPINES ✦",heroTitle:"Being correct is only the beginning.<br>Think beyond the obvious.",heroDesc:"Answer questions about the Philippines. Unexpected valid answers earn more points.",daily:"Daily Challenge",practice:"Practice",barkada:"Barkada",chooseGame:"CHOOSE YOUR GAME",ready:"Ready to play?",chooseCategory:"CHOOSE A CATEGORY",discover:"Discover the Philippines",yourRecords:"YOUR RECORDS",yourPoints:"Your points",rarity:"RARITY TIERS",rarityDesc:"The rarer the answer, the higher the points",submit:"SUBMIT",placeholder:"Enter your answer...",tip:"Think beyond the obvious. What valid answer might surprise other players?",wrong:"NOT QUITE! TRY AGAIN.",wrongTimed:"NOT QUITE! −1 SECOND",correct:"CORRECT ANSWER!",enter:"Enter an answer first.",back:"← Back to Home",timePenalty:"Wrong answer: lose 1 second.",practiceRule:"Practice mode: no timer and no penalty for incorrect answers.",timeUp:"TIME’S UP!",noAnswer:"No correct answer submitted",resultDaily:"DAILY CHALLENGE · COMPLETE",resultPractice:"PRACTICE · COMPLETE",impressive:"Impressive knowledge!",good:"You know more than you think!",again:"There is always another round.",completed:"You completed",correctCount:"answered correctly.",scoreCopied:"Result copied!",dailyDone:"You have already completed today’s Daily Challenge. Come back tomorrow!",recordsTitle:"Player Records · Local Only",recordsNote:"These records are stored in this browser only. This is not a global leaderboard and is not connected to other players yet.",achievementsTitle:"Achievements",achievementsNote:"Milestones saved on this device.",friendsTitle:"Friends Mode · Coming Soon",friendsNote:"Barkada mode is planned for friend challenges, shared results, and friendly competition.",soundLabel:"SOUND"},tl:{soundOn:"♫ TUNOG: ON",soundOff:"♫ TUNOG: OFF",records:"Mga Rekord",heroTop:"✦ ANG PLAZA · PILIPINAS ✦",heroTitle:"Simula pa lang ang pagiging tama.<br>Mag-isip nang lampas sa karaniwan.",heroDesc:"Sagutin ang mga tanong tungkol sa Pilipinas. Mas maraming puntos ang hindi pangkaraniwang tamang sagot.",daily:"Araw-araw na Hamon",practice:"Ensayo",barkada:"Barkada",chooseGame:"PUMILI NG LARO",ready:"Handa ka na bang maglaro?",chooseCategory:"PUMILI NG KATEGORYA",discover:"Tuklasin ang Pilipinas",yourRecords:"IYONG MGA REKORD",yourPoints:"Iyong mga puntos",rarity:"ANTAS NG RARETY",rarityDesc:"Mas bihira ang sagot, mas mataas ang puntos",submit:"IPASA",placeholder:"Ilagay ang sagot...",tip:"Mag-isip nang lampas sa karaniwan. Anong tamang sagot ang maaaring ikagulat ng iba?",wrong:"HINDI PA! SUBUKAN MULI.",wrongTimed:"HINDI PA! −1 SEGUNDO",correct:"TAMANG SAGOT!",enter:"Maglagay muna ng sagot.",back:"← Bumalik sa Simula",timePenalty:"Maling sagot: bawas 1 segundo.",practiceRule:"Ensayo: walang oras at walang bawas sa maling sagot.",timeUp:"UBOS NA ANG ORAS!",noAnswer:"Walang naipasang tamang sagot",resultDaily:"ARAW-ARAW NA HAMON · TAPOS NA",resultPractice:"ENSAYO · TAPOS NA",impressive:"Husay ng iyong kaalaman!",good:"Mas marami kang alam kaysa iniisip mo!",again:"May susunod pang pagkakataon.",completed:"Natapos mo ang",correctCount:"ang nasagot nang tama.",scoreCopied:"Nakopya ang resulta!",dailyDone:"Natapos mo na ang hamon ngayong araw. Bumalik bukas!",recordsTitle:"Mga Rekord ng Manlalaro · Lokal Lamang",recordsNote:"Naka-save lamang ang mga rekord sa browser na ito. Hindi ito pandaigdigang talaan at hindi pa konektado sa ibang manlalaro.",achievementsTitle:"Mga Nakamit",achievementsNote:"Mga tagumpay na naka-save sa device na ito.",friendsTitle:"Barkada Mode · Parating Na",friendsNote:"Inihahanda ang Barkada mode para sa hamon sa kaibigan, pinagsasaluhang resulta, at paligsahan.",soundLabel:"TUNOG"}};
 function tr(k){return COPY[language][k]||COPY.en[k]||k}
 const QUESTION_TL={
 "Name a Filipino dish commonly served at celebrations.":"Magbigay ng pagkaing Pilipino na karaniwang inihahain tuwing may pagdiriwang.",
@@ -257,7 +352,79 @@ const QUESTION_TL={
 "Name a Filipino film.":"Magbigay ng pelikulang Pilipino.",
 "Name a Filipino word associated with community or social harmony.":"Magbigay ng salitang Pilipino na may kaugnayan sa bayanihan o pagkakaisa.",
 "Name a god or goddess from Philippine mythology.":"Magbigay ng diyos o diyosa mula sa mitolohiyang Pilipino.",
-"Name a street game played by Filipino children.":"Magbigay ng larong kalye na nilalaro ng mga batang Pilipino."
+"Name a street game played by Filipino children.":"Magbigay ng larong kalye na nilalaro ng mga batang Pilipino.",
+"Name a Filipino breakfast food.":"Magbigay ng pagkaing karaniwang kinakain ng mga Pilipino sa almusal.",
+"Name a Filipino street food.":"Magbigay ng pagkaing kalye sa Pilipinas.",
+"Name a Filipino dessert or sweet treat.":"Magbigay ng panghimagas o matamis na pagkaing Pilipino.",
+"Name a Filipino noodle dish.":"Magbigay ng pagkaing Pilipino na gawa sa pansit o noodles.",
+"Name a Filipino condiment or sawsawan.":"Magbigay ng sawsawan o pampalasa na ginagamit sa pagkaing Pilipino.",
+"Name a Filipino vegetable dish.":"Magbigay ng pagkaing Pilipino na gulay ang pangunahing sangkap.",
+"Name a region of the Philippines.":"Magbigay ng isang rehiyon sa Pilipinas.",
+"Name a mountain in the Philippines.":"Magbigay ng bundok sa Pilipinas.",
+"Name a famous beach or island destination in the Philippines.":"Magbigay ng tanyag na dalampasigan o destinasyon sa isang pulo sa Pilipinas.",
+"Name a city in Luzon.":"Magbigay ng lungsod sa Luzon.",
+"Name a province in Mindanao.":"Magbigay ng lalawigan sa Mindanao.",
+"Name something associated with a Filipino Christmas celebration.":"Magbigay ng bagay na iniuugnay sa pagdiriwang ng Pasko sa Pilipinas.",
+"Name a traditional Filipino clothing item.":"Magbigay ng tradisyonal na kasuotang Pilipino.",
+"Name a Filipino traditional house or architectural feature.":"Magbigay ng tradisyonal na bahay o katangiang arkitektural na Pilipino.",
+"Name a Filipino folk dance.":"Magbigay ng katutubong sayaw ng Pilipinas.",
+"Name a Philippine national symbol.":"Magbigay ng pambansang sagisag ng Pilipinas.",
+"Name a Filipino revolutionary or Katipunan figure.":"Magbigay ng rebolusyonaryo o kasapi ng Katipunan sa kasaysayan ng Pilipinas.",
+"Name a Philippine endemic animal.":"Magbigay ng hayop na matatagpuan lamang sa Pilipinas.",
+"Name a body of water in the Philippines.":"Magbigay ng anyong-tubig sa Pilipinas.",
+"Name a Filipino singer.":"Magbigay ng mang-aawit na Pilipino.",
+"Name a Filipino television show.":"Magbigay ng palabas sa telebisyon ng Pilipinas.",
+"Name a sport popular in the Philippines.":"Magbigay ng palakasan na popular sa Pilipinas.",
+"Name a creature from Philippine folklore.":"Magbigay ng nilalang mula sa kuwentong-bayan ng Pilipinas.",
+"Name something you might see at a Filipino sari-sari store.":"Magbigay ng bagay na maaaring makita sa isang sari-sari store sa Pilipinas.",
+"Name something a Filipino household might keep near the front door.":"Magbigay ng bagay na maaaring itago ng pamilyang Pilipino malapit sa pintuan.",
+"Name a common Filipino form of public transportation.":"Magbigay ng karaniwang uri ng pampublikong transportasyon sa Pilipinas.",
+"Name something people commonly bring to a Filipino fiesta.":"Magbigay ng bagay na karaniwang dinadala o inihahain sa pistang Pilipino.",
+"Name a Filipino expression used to show respect.":"Magbigay ng pananalitang Pilipino na nagpapakita ng paggalang.",
+"Name a Philippine language spoken in Mindanao.":"Magbigay ng wikang sinasalita sa Mindanao.",
+
+'Name a mountain range in the Philippines.':'Magbigay ng bulubundukin sa Pilipinas.',
+'Name a lake in the Philippines.':'Magbigay ng lawa sa Pilipinas.',
+'Name a major river in the Philippines.':'Magbigay ng pangunahing ilog sa Pilipinas.',
+'Name a waterfall in the Philippines.':'Magbigay ng talon sa Pilipinas.',
+'Name a mountain in the Cordillera region.':'Magbigay ng bundok sa rehiyon ng Cordillera.',
+'Name a city in Luzon outside Metro Manila.':'Magbigay ng lungsod sa Luzon na nasa labas ng Metro Manila.',
+'Name a city in the Bicol Region.':'Magbigay ng lungsod sa Rehiyon ng Bicol.',
+'Name an island in the Sulu Archipelago.':'Magbigay ng pulo sa Kapuluang Sulu.',
+'Name a protected natural area in the Philippines.':'Magbigay ng protektadong likas na pook sa Pilipinas.',
+'Name a bird native to the Philippines.':'Magbigay ng ibong katutubo sa Pilipinas.',
+'Name a marine mammal found in Philippine waters.':'Magbigay ng mamalyang-dagat na matatagpuan sa katubigan ng Pilipinas.',
+'Name a mangrove species found in the Philippines.':'Magbigay ng uri ng bakawan na matatagpuan sa Pilipinas.',
+'Name a native tree of the Philippines.':'Magbigay ng punong katutubo sa Pilipinas.',
+'Name a traditional Filipino folk dance.':'Magbigay ng tradisyonal na katutubong sayaw ng Pilipinas.',
+'Name a traditional textile or weaving tradition in the Philippines.':'Magbigay ng tradisyonal na tela o paraan ng paghahabi sa Pilipinas.',
+'Name a traditional Filipino musical instrument.':'Magbigay ng tradisyonal na instrumentong Pilipino.',
+'Name a traditional Filipino house or architectural style.':'Magbigay ng tradisyonal na bahay o estilong arkitektural ng Pilipinas.',
+'Name a Filipino art or craft tradition.':'Magbigay ng tradisyonal na sining o gawaing-kamay ng Pilipinas.',
+'Name a traditional Filipino courtship or serenade practice.':'Magbigay ng tradisyonal na paraan ng panliligaw o harana sa Pilipinas.',
+'Name a Philippine reform or revolutionary movement or organization.':'Magbigay ng kilusang reporma o rebolusyonaryo o organisasyong kaugnay nito sa kasaysayan ng Pilipinas.',
+'Name a woman who played a role in Philippine history.':'Magbigay ng babaeng may mahalagang papel sa kasaysayan ng Pilipinas.',
+'Name a president of the Philippines.':'Magbigay ng naging pangulo ng Pilipinas.',
+'Name a Filipino national artist or writer.':'Magbigay ng Pambansang Alagad ng Sining o manunulat na Pilipino.',
+'Name a historic fort or defensive structure in the Philippines.':'Magbigay ng makasaysayang kuta o estrukturang pandepensa sa Pilipinas.',
+'Name a Philippine historical event or uprising.':'Magbigay ng makasaysayang pangyayari o pag-aalsa sa Pilipinas.',
+'Name a language spoken in the Cordillera region.':'Magbigay ng wikang sinasalita sa rehiyon ng Cordillera.',
+'Name a language spoken in the Zamboanga Peninsula or Sulu area.':'Magbigay ng wikang sinasalita sa Tangway ng Zamboanga o Sulu.',
+'Name a Philippine writing script.':'Magbigay ng katutubong sistema ng pagsulat sa Pilipinas.',
+'Name a Filipino word borrowed from Spanish.':'Magbigay ng salitang Filipino na nagmula sa Espanyol.',
+'Name a Filipino dish associated with Bicol.':'Magbigay ng pagkaing Pilipino na iniuugnay sa Bicol.',
+'Name a Filipino dish associated with Ilocos.':'Magbigay ng pagkaing Pilipino na iniuugnay sa Ilocos.',
+'Name a Filipino dish associated with Mindanao.':'Magbigay ng pagkaing Pilipino na iniuugnay sa Mindanao.',
+'Name a Filipino dish associated with the Visayas.':'Magbigay ng pagkaing Pilipino na iniuugnay sa Visayas.',
+'Name a Filipino rice cake or kakanin.':'Magbigay ng kakaning Pilipino.',
+'Name a Filipino souring ingredient used in cooking.':'Magbigay ng sangkap na pampaasim sa lutuing Pilipino.',
+'Name a Filipino Olympic gold medalist.':'Magbigay ng Pilipinong nagkamit ng gintong medalya sa Olympics.',
+'Name a Filipino boxer.':'Magbigay ng boksingerong Pilipino.',
+'Name a Filipino basketball player.':'Magbigay ng manlalaro ng basketbol na Pilipino.',
+'Name a Filipino television variety or noontime show.':'Magbigay ng variety show o noontime show sa telebisyon ng Pilipinas.',
+'Name a Filipino singer or OPM solo artist.':'Magbigay ng Pilipinong mang-aawit o solo artist ng OPM.',
+'Name a diwata, spirit, or supernatural being from Philippine folklore.':'Magbigay ng diwata, espiritu, o nilalang mula sa kuwentong-bayan ng Pilipinas.',
+'Name a common item used during a Filipino household celebration.':'Magbigay ng karaniwang gamit sa pagdiriwang sa tahanang Pilipino.',
 };
 function questionText(q){return language==="tl"?(QUESTION_TL[q.q]||q.q):q.q}
 function applyLanguage(){const tl=language==="tl";$ ("languageBtn").textContent=tl?"FILIPINO ▾":"ENGLISH ▾";$ ("languageBtn").setAttribute("aria-pressed",String(tl));$("soundBtn").textContent=soundOn?tr("soundOn"):tr("soundOff");$("leaderBtn").textContent=tr("records");document.querySelector(".hero-top").textContent=tr("heroTop");document.querySelector(".hero h2").innerHTML=tr("heroTitle");document.querySelector(".hero p").textContent=tr("heroDesc");const modeTitles=document.querySelectorAll(".mode-title");modeTitles[0].textContent=tr("daily");modeTitles[1].textContent=tr("practice");modeTitles[2].textContent=tr("barkada");document.querySelectorAll(".section-head h3")[0].textContent=tr("ready");document.querySelectorAll(".section-head .eyebrow")[0].textContent=tr("chooseGame");document.querySelectorAll(".section-head .eyebrow")[2].textContent=tr("chooseCategory");document.querySelectorAll(".section-head h3")[1].textContent=tr("discover");document.querySelectorAll(".section-head .eyebrow")[4].textContent=tr("yourRecords");document.querySelectorAll(".section-head h3")[2].textContent=tr("yourPoints");document.querySelectorAll(".section-head .eyebrow")[5].textContent=tr("rarity");document.querySelectorAll(".section-head h3")[3].textContent=tr("rarityDesc");$("submitBtn").textContent=tr("submit");$("answer").placeholder=tr("placeholder");$("questionTip").textContent=tr("tip");$("quitBtn").textContent=tr("back");
@@ -265,11 +432,18 @@ function applyLanguage(){const tl=language==="tl";$ ("languageBtn").textContent=
  document.querySelectorAll(".mode-desc").forEach((el,i)=>el.textContent=modeDescs[i]);
  document.querySelectorAll(".mode-meta")[0].textContent=tl?"SIMULAN ANG HAMON →":"START DAILY CHALLENGE →";document.querySelectorAll(".mode-meta")[1].textContent=tl?"SIMULAN ANG ENSAYO →":"START PRACTICE →";document.querySelectorAll(".mode-meta")[2].textContent=tl?"MALAPIT NA · ALAMIN →":"COMING SOON · LEARN MORE →";
  const stats=document.querySelectorAll(".stat small");[tl?"PINAKAMATAAS NA PUNTOS":"PERSONAL BEST",tl?"MGA NATAPOS NA LARO":"GAMES COMPLETED",tl?"KABUUANG PUNTOS":"TOTAL POINTS"].forEach((v,i)=>stats[i].textContent=v);
- document.querySelector(".local-note").textContent=tl?"Sa device na ito lamang naka-save ang mga rekord. Hindi pa ibinabahagi online ang mga puntos. Tinatayang antas lamang ang rarity, hindi live na datos ng lahat ng manlalaro.":"Records are saved on this device only. Scores are not shared online yet. Rarity is a curated game estimate, not live global player data.";
+ document.querySelector(".local-note").textContent=tl?"Sa device na ito lamang naka-save ang mga rekord. Hindi pa ibinabahagi online ang mga puntos. Tinatayang antas lamang ang rarity, hindi live na datos ng lahat ng manlalaro.":"Records are saved on this device only. Scores are not shared online yet. Rarity is a provisional curated estimate, not measured global answer frequency.";
  document.querySelector(".hero-stamp").textContent=tl?"ARAW-ARAW NA HAMON":"DAILY CHALLENGE";
  document.querySelector(".tagline").textContent=tl?"HINDI LAHAT NG TAMANG SAGOT AY KARANIWAN.":"NOT EVERY CORRECT ANSWER IS COMMON.";
  document.querySelector(".game-top .score-box").childNodes[0].textContent=tl?"PUNTOS ":"POINTS ";
- renderCats();renderTierGuide();if(pool[idx])$("question").textContent=questionText(pool[idx]);}
+ $("roundLabel").textContent=pool[idx]?(mode==="daily"?(tl?`TANONG ${idx+1} / 7`:`QUESTION ${idx+1} / 7`):(tl?`ENSAYO · ${idx+1} / ${pool.length}`:`PRACTICE · ${idx+1} / ${pool.length}`)):(tl?"TANONG 1 / 7":"QUESTION 1 / 7");
+  $("ruleNote").textContent=mode==="daily"?tr("timePenalty"):tr("practiceRule");
+  $("answerNote").textContent=tl?"Isang tamang sagot lamang ang bibilangin sa bawat tanong. Maaari kang sumubok muli kapag mali, ngunit mababawasan ang oras.":"Only one correct answer counts per question. You can try again after an incorrect answer, but the timer penalty applies.";
+  $("resultStamp").textContent=tl?"IYONG RESULTA":"YOUR RESULTS";
+  $("shareBtn").textContent=tl?"IBAHAGI ANG RESULTA":"SHARE RESULTS";
+  $("againBtn").textContent=tl?"MAG-ENSAYO MULI":"PLAY PRACTICE AGAIN";
+  $("homeBtn").textContent=tl?"BUMALIK SA SIMULA":"BACK TO HOME";
+  renderCats();renderTierGuide();if(pool[idx])$("question").textContent=questionText(pool[idx]);}
 const STORE="krillion_pilipinas_v05";
 function readStore(){try{return JSON.parse(localStorage.getItem(STORE))||{best:0,played:0,total:0,daily:null,rare:0,streak:0,lastDay:null}}catch{return{best:0,played:0,total:0,daily:null,rare:0,streak:0,lastDay:null}}}
 function saveStore(data){try{localStorage.setItem(STORE,JSON.stringify(data))}catch{toast("Could not save records in this browser.")}}
@@ -277,15 +451,53 @@ function dayKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1
 function norm(s){return String(s??"").toLocaleLowerCase("en-US").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim()}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function seededShuffle(items,seed){let a=[...items],x=seed>>>0;for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;let j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-
+function dateOffset(date){return Math.floor(Date.UTC(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8,10))/86400000)}
+function dateFromOffset(n){return new Date(n*86400000).toISOString().slice(0,10)}
+function dailyQuestions(date=dayKey()){
+ const target=dateOffset(date),anchor=dateOffset("2026-01-01"),first=Math.min(anchor,target);
+ const recent=[],chosen=[];
+ // Rebuild the deterministic schedule from a fixed anchor so a date's set never
+ // changes depending on which day the player first opens the game.
+ for(let day=first;day<=target;day++){
+  const key=dateFromOffset(day),seed=hash("krillion-pilipinas-daily-v12-"+key);
+  const candidates=seededShuffle(BANK,seed),blocked=new Set(recent.flat());
+  const usedCats=new Map(),pick=[];
+  for(const q of candidates){
+   if(blocked.has(q.id))continue;
+   const count=usedCats.get(q.c)||0;
+   if(count>=2)continue;
+   pick.push(q);usedCats.set(q.c,count+1);
+   if(pick.length===7)break;
+  }
+  // A small bank can make both constraints collide; relax category caps, never recency.
+  if(pick.length<7){
+   for(const q of candidates){if(blocked.has(q.id)||pick.some(x=>x.id===q.id))continue;pick.push(q);if(pick.length===7)break;}
+  }
+  if(day===target)chosen.push(...pick);
+  recent.push(pick.map(q=>q.id));if(recent.length>2)recent.shift();
+ }
+ return chosen;
+}
 function editDistance(a,b){
  if(a===b)return 0;if(Math.abs(a.length-b.length)>2)return 99;
  let prev=Array.from({length:b.length+1},(_,i)=>i);
  for(let i=1;i<=a.length;i++){let cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}
  return prev[b.length];
 }
+const ANSWER_ALIASES={
+ "Name a volcano in the Philippines.":{"mt mayon":"mayon","mount mayon":"mayon","mt taal":"taal","mount taal":"taal","mt pinatubo":"pinatubo","mount pinatubo":"pinatubo"},
+ "Name a city in Mindanao.":{"cdo":"cagayan de oro","gensan":"general santos","gsc":"general santos"},
+ "Name a city in the Visayas.":{"iloilo":"iloilo city","cebu":"cebu city"},
+ "Name a province in the Philippines.":{"ncr":"national capital region"},
+ "Name an animal native to the Philippines.":{"agila":"philippine eagle","pilandok":"philippine mouse deer"},
+ "Name an OPM band.":{"up dharma":"up dharma down"},
+ "Name a Filipino film.":{"dekada 70":"dekada '70"},
+ "Name a creature from Philippine mythology.":{"wakwak":"wak wak","manananggal":"manananggal"}
+};
 function matchAnswer(q,raw){
  const cleaned=norm(raw);if(!cleaned)return null;
+ const alias=ANSWER_ALIASES[q.q]?.[cleaned];
+ if(alias){const canonical=q.a.find(a=>norm(a)===norm(alias));if(canonical)return {answer:canonical,corrected:true};}
  const answers=q.a.map(a=>({answer:a,n:norm(a)}));
  const exact=answers.find(x=>x.n===cleaned);if(exact)return {answer:exact.answer,corrected:false};
  const tokenKey=x=>x.split(" ").filter(Boolean).sort().join(" ");
@@ -310,20 +522,53 @@ function celebrateCorrect(){
  for(let i=0;i<18;i++){const bit=document.createElement("i");const angle=(Math.PI*2*i)/18;const radius=45+(i%3)*14;bit.style.setProperty("--dx",`${Math.cos(angle)*radius}px`);bit.style.setProperty("--dy",`${Math.sin(angle)*radius}px`);burst.appendChild(bit);}
  const scoreEl=$("score");scoreEl.classList.remove("score-pop");void scoreEl.offsetWidth;scoreEl.classList.add("score-pop");
 }
+const CURATED_RARITY={
+ "Name a Filipino dish commonly served at celebrations.":{"dinuguan":2,"ukoy":2,"bringhe":3,"morcon":3},
+ "Name a Filipino food made with glutinous rice.":{"balisungsong":3,"budbud kabog":4,"inupag":4,"puto maya":3},
+ "Name a Filipino dish served with broth or soup.":{"kansi":3,"papaitan":3,"laswa":3,"linaga":2},
+ "Name a province in the Philippines.":{"siquijor":3,"dinagat islands":3,"sarangani":3,"quirino":3,"apayao":3},
+ "Name an island in the Philippines.":{"sibuyan":3,"tablas":3,"burias":3,"bucas grande":4,"balabac":4},
+ "Name a festival celebrated in the Philippines.":{"sanggaw festival":5,"lubi lubi festival":4,"turumba":3,"lembuhong festival":5},
+ "Name a language spoken in the Philippines other than Filipino or English.":{"itawis":3,"gaddang":3,"capiznon":3,"romblomanon":3,"teduray":3},
+ "Name a Filipino hero.":{"teresa magbanua":3,"juan sumulong":3,"mariano ponce":3,"macario sakay":3},
+ "Name an animal native to the Philippines.":{"cebu flowerpecker":4,"philippine forest turtle":5,"philippine eagle owl":4,"giant golden-crowned flying fox":4},
+ "Name an OPM band.":{"the youth":3,"wolfgang":3,"urbandub":3,"imago":3,"moonstar88":3},
+ "Name a Filipino athlete.":{"josephine medina":4,"bernardine vis":4,"junna tsukii":4,"paeng nepomuceno":3},
+ "Name a creature from Philippine mythology.":{"berbalang":4,"batibat":3,"sigbin":3,"santelmo":3,"nuno sa punso":2},
+ "Name an instrument used in traditional Filipino music.":{"palendag":5,"tongali":4,"bif":4,"kudlong":3,"gabbang":3},
+ "Name a city in Mindanao.":{"lamitan":3,"mati":3,"bislig":3,"bayugan":3,"tangub":3},
+ "Name a city in the Visayas.":{"borongan":3,"esc alante":3,"passi":3,"kabankalan":3,"victorias":3},
+ "Name a Filipino film.":{"oro plata mata":4,"batch '81":4,"magic temple":3,"muro ami":3},
+ "Name a god or goddess from Philippine mythology.":{"anitan":4,"dian masalanta":4,"ikapati":3,"lalahon":3,"haliya":3},
+ "Name a lake in the Philippines.":{"lake mainit":2,"lake sebu":3,"balinsasayao twin lakes":3,"lake wood":4},
+ "Name a waterfall in the Philippines.":{"ditumabo falls":2,"asik asik falls":3,"kaparkan falls":4,"limunsudan falls":5},
+ "Name a mountain in the Cordillera region.":{"mount napulauan":3,"mount tabayoc":3,"mount kalawitan":4},
+ "Name an island in the Sulu Archipelago.":{"siasi island":3,"pangutaran island":4,"tapul island":5},
+ "Name a traditional Filipino folk dance.":{"pantomina":2,"kinaransa":3,"kuratsa":3,"sayaw sa bangko":3},
+ "Name a traditional textile or weaving tradition in the Philippines.":{"binakol":4,"yakan weaving":3,"patadyong":2,"t nalak":2},
+ "Name a traditional Filipino musical instrument.":{"tongali":3,"gabbang":3,"palendag":4,"dabakan":2},
+ "Name a Philippine writing script.":{"hanunoo":4,"buhid":4,"tagbanwa":3,"eskayan":5},
+ "Name a Filipino dish associated with Bicol.":{"kinunot":3,"kandingga":4,"natong":3},
+ "Name a Filipino dish associated with Ilocos.":{"poqui poqui":3,"dinakdakan":2,"igado":3},
+ "Name a Filipino dish associated with Mindanao.":{"piaparan":4,"satti":3,"tiyula itum":4,"piyanggang manok":3},
+ "Name a Filipino dish associated with the Visayas.":{"binagol":3,"moron":3,"kansi":3,"puso":2},
+ "Name a woman who played a role in Philippine history.":{"agueda kahabagan":4,"marina dizon":3},
+ "Name a language spoken in the Cordillera region.":{"isnag":3,"itneg":3,"bontoc":2},
+ "Name a language spoken in the Zamboanga Peninsula or Sulu area.":{"yakan":3,"subanen":3,"sama dilaut":4}
+};
 function tierFor(q,answer){
- const list=q.a.map(norm),i=list.indexOf(norm(answer));
- // The curated answer bank is ordered from familiar to increasingly specific answers.
- // This is a game rarity estimate, not a claim about live global answer frequency.
- const ratio=(Math.max(0,i)+1)/Math.max(1,list.length);
- const tierIndex=ratio<=.18?0:ratio<=.36?1:ratio<=.54?2:ratio<=.72?3:ratio<=.88?4:5;
- return TIERS[tierIndex];
+ const key=norm(answer),common=(q.rar||[]).map(norm);
+ if(common.includes(key))return TIERS[0];
+ const assigned=CURATED_RARITY[q.q]?.[key];
+ // Curated tiers are fixed per question/answer. Unlisted additions stay UNCOMMON.
+ return TIERS[Number.isInteger(assigned)?Math.max(1,Math.min(5,assigned)):1];
 }
 function categoryLabel(c){const en={"Wika":"LANGUAGE","Kasaysayan":"HISTORY","Kalikasan":"NATURE","Aliwan":"ENTERTAINMENT","Palakasan":"SPORTS","Mitolohiya":"MYTHOLOGY","Pang-araw-araw":"EVERYDAY LIFE","Pagkain":"FOOD","Kultura":"CULTURE","Heograpiya":"GEOGRAPHY","All":"ALL CATEGORIES"};const tl={"Wika":"WIKA","Kasaysayan":"KASAYSAYAN","Kalikasan":"KALIKASAN","Aliwan":"ALIWAN","Palakasan":"PALAKASAN","Mitolohiya":"MITOLOHIYA","Pang-araw-araw":"ARAW-ARAW","Pagkain":"PAGKAIN","Kultura":"KULTURA","Heograpiya":"HEOGRAPIYA","All":"LAHAT NG KATEGORYA"};return (language==="tl"?tl:en)[c]||c.toLocaleUpperCase("en-US")}
 function renderCats(){$("categoryChips").innerHTML=CATS.map(c=>`<button class="chip ${c===selected?"active":""}" data-cat="${c}" type="button" aria-pressed="${c===selected}">${categoryLabel(c)}</button>`).join("");document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.cat;renderCats()}))}
-function renderTierGuide(){const descTL=["Jeepney · pang-araw-araw na klasiko","Parol · liwanag sa gabi","Kulintang · himig ng pagtuklas","Mayon · paggising ng lakas","Sarimanok · alamat na lumilipad","Pagsikat ng araw · tatlong bituin"];$ ("tierGuide").innerHTML=TIERS.map((t,i)=>`<div class="tier-card"><b>${t.name}</b><strong>${t.points}</strong><span>${language==="tl"?descTL[i]:t.desc}</span></div>`).join("")}
+function renderTierGuide(){const descTL=["Jeepney · pang-araw-araw na klasiko","Parol · liwanag sa gabi","Kulintang · himig ng pagtuklas","Mayon · paggising ng lakas","Sarimanok · alamat na lumilipad","Pagsikat ng araw · konstelasyon ng mga bituin"];$ ("tierGuide").innerHTML=TIERS.map((t,i)=>`<div class="tier-card"><b>${t.name}</b><strong>${t.points}</strong><span>${language==="tl"?descTL[i]:t.desc}</span></div>`).join("")}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
-function updateStats(){const s=readStore();$("bestScore").textContent=s.best||0;$("played").textContent=s.played||0;$("totalScore").textContent=s.total||0;const done=s.daily?.date===dayKey();$("dailyBtn").disabled=done;$("dailyDesc").textContent=done?`You have already completed today’s challenge. Your score: ${s.daily.score} points.`:"Seven questions. One official daily score.";$("dailyMeta").textContent=done?"DAILY CHALLENGE COMPLETED":"START DAILY CHALLENGE →"}
+function updateStats(){const s=readStore();$("bestScore").textContent=s.best||0;$("played").textContent=s.played||0;$("totalScore").textContent=s.total||0;const done=s.daily?.date===dayKey();$("dailyBtn").disabled=done;$("dailyDesc").textContent=done?(language==="tl"?`Natapos mo na ang hamon ngayong araw. Puntos mo: ${s.daily.score}.`:`You have already completed today’s challenge. Your score: ${s.daily.score} points.`):(language==="tl"?"Pitong tanong. Isang opisyal na puntos ngayong araw.":"Seven questions. One official daily score.");$("dailyMeta").textContent=done?(language==="tl"?"TAPOS NA ANG HAMON NGAYONG ARAW":"DAILY CHALLENGE COMPLETED"):(language==="tl"?"SIMULAN ANG HAMON →":"START DAILY CHALLENGE →")}
 function audio(freq=220,dur=.13,type="sine"){if(!soundOn)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.075,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+dur);osc.onended=()=>ctx.close()}catch{}}
 
 let cinemaTimer=null,cinemaAudioCtx=null,advanceTimer=null;
@@ -359,7 +604,7 @@ function showRarityCinematic(tier,answer){
  el.dataset.tier=tier.name.toLowerCase();$("cinematicPrelude").textContent=idx===5?"THE SKY IS ABOUT TO CHANGE":idx>=3?"A POWERFUL DISCOVERY":"A NEW DISCOVERY";
  $("cinematicSymbol").textContent=tier.symbol;$("cinematicCaption").textContent=tier.caption;$("cinematicKicker").textContent=tier.tag;
  $("cinematicAnswer").textContent=answer;$("cinematicTier").textContent=tier.name;$("cinematicPoints").textContent=`+${tier.points} POINTS`;
- $("cinematicStarsLabel").textContent=idx===5?"THREE STARS. ONE MYTHIC ANSWER.":idx===4?"A LEGEND HAS TAKEN FLIGHT.":"THE PHILIPPINES, IN EVERY ANSWER.";
+ $("cinematicStarsLabel").textContent=idx===5?"A CONSTELLATION. ONE MYTHIC ANSWER.":idx===4?"A LEGEND HAS TAKEN FLIGHT.":"THE PHILIPPINES, IN EVERY ANSWER.";
  el.classList.remove("active");void el.offsetWidth;el.classList.add("active");el.setAttribute("aria-hidden","false");playRaritySound(tier);
 }
 function hideRarityCinematic(){
@@ -371,25 +616,30 @@ function skipCinematic(){
 }
 
 function toggleSound(){soundOn=!soundOn;$("soundBtn").textContent=soundOn?tr("soundOn"):tr("soundOff");$ ("soundBtn").setAttribute("aria-pressed",String(soundOn));if(soundOn)audio(520,.08)}
-function startGame(which){mode=which;const today=dayKey();if(mode==="daily"){const s=readStore();if(s.daily?.date===today){toast("You have already completed today’s Daily Challenge. Come back tomorrow!");return}pool=seededShuffle(BANK,hash("krillion-pilipinas-"+today)).slice(0,7)}else{let choices=BANK.filter(q=>selected==="All"||q.c===selected);if(!choices.length){toast("No questions available in this category.");return}pool=seededShuffle(choices,Math.floor(Math.random()*0xffffffff));}
+function startGame(which){mode=which;const today=dayKey();if(mode==="daily"){const s=readStore();if(s.daily?.date===today){toast(tr("dailyDone"));return}pool=dailyQuestions(today)}else{let choices=BANK.filter(q=>selected==="All"||q.c===selected);if(!choices.length){toast("No questions available in this category.");return}pool=seededShuffle(choices,(Math.random()*0xffffffff)>>>0);}
  idx=0;score=0;results=[];wrongCount=0;show("game");nextQuestion()}
-function nextQuestion(){clearInterval(timerId);document.body.classList.remove("wrong","correct");locked=false;if(idx>=pool.length){finish();return}const q=pool[idx];$("roundLabel").textContent=mode==="daily"?`QUESTION ${idx+1} / 7`:`PRACTICE · ${idx+1} / ${pool.length}`;$("qcat").textContent=q.c.toLocaleUpperCase("en-US");$("question").textContent=questionText(q);$("answer").value="";$("answer").disabled=false;$("submitBtn").disabled=false;$("feedback").textContent="";$("feedback").className="feedback";$("rarityReveal").className="rarity-reveal";$("rarityReveal").setAttribute("aria-hidden","true");$("score").textContent=score;timeLeft=25;wrongCount=0;renderTimer();$("questionTip").textContent=tr("tip");$("ruleNote").textContent=mode==="daily"?tr("timePenalty"):tr("practiceRule");$("answer").focus();if(mode==="daily"){timerId=setInterval(()=>{timeLeft--;renderTimer();if(timeLeft<=0){clearInterval(timerId);recordTimeout()}},1000)}else{$("timer").textContent="∞";$("timer").classList.remove("danger");$("timebar").style.width="100%";$("timerSun").style.background="#f6d98d"}}
+function nextQuestion(){clearInterval(timerId);document.body.classList.remove("wrong","correct");locked=false;if(idx>=pool.length){finish();return}const q=pool[idx];$("roundLabel").textContent=mode==="daily"?`QUESTION ${idx+1} / 7`:`PRACTICE · ${idx+1} / ${pool.length}`;$("qcat").textContent=categoryLabel(q.c);$("question").textContent=questionText(q);$("answer").value="";$("answer").disabled=false;$("submitBtn").disabled=false;$("feedback").textContent="";$("feedback").className="feedback";$("rarityReveal").className="rarity-reveal";$("rarityReveal").setAttribute("aria-hidden","true");$("score").textContent=score;timeLeft=25;wrongCount=0;renderTimer();$("questionTip").textContent=tr("tip");$("ruleNote").textContent=mode==="daily"?tr("timePenalty"):tr("practiceRule");$("answer").focus();if(mode==="daily"){timerId=setInterval(()=>{timeLeft--;renderTimer();if(timeLeft<=0){clearInterval(timerId);recordTimeout()}},1000)}else{$("timer").textContent="∞";$("timer").classList.remove("danger");$("timebar").style.width="100%";$("timerSun").style.background="#f6d98d"}}
 function renderTimer(){$("timer").textContent=mode==="daily"?`${timeLeft}s`:"∞";$ ("timer").classList.toggle("danger",mode==="daily"&&timeLeft<=7);$("timebar").style.width=mode==="daily"?`${Math.max(0,timeLeft)/25*100}%`:"100%";$ ("timerSun").style.background=mode==="daily"&&timeLeft<=7?"#e9a1a1":mode==="daily"&&timeLeft<=14?"#f2c477":"#f6d98d"}
-function submitAnswer(){if(locked)return;const val=$("answer").value.trim();if(!val){$("feedback").textContent=tr("enter");$("feedback").className="feedback bad";return}const q=pool[idx],match=matchAnswer(q,val);if(!match){wrongAnswer();return}const found=match.answer;locked=true;clearInterval(timerId);const tier=tierFor(q,found);score+=tier.points;results.push({q:q.q,a:found,t:tier.name,p:tier.points,correct:true});const store=readStore();if(tier.points>=85)store.rare=(store.rare||0)+1;saveStore(store);$("feedback").textContent=match.corrected?`ACCEPTED ANSWER: ${found}`:tr("correct");$("feedback").className="feedback good";document.body.classList.add("correct");celebrateCorrect();if(match.corrected)$("answer").value=found;$("answer").disabled=true;$("submitBtn").disabled=true;$("score").textContent=score;
+function submitAnswer(){if(locked)return;const val=$("answer").value.trim();if(!val){$("feedback").textContent=tr("enter");$("feedback").className="feedback bad";return}const q=pool[idx],match=matchAnswer(q,val);if(!match){wrongAnswer();return}const found=match.answer;locked=true;clearInterval(timerId);const tier=tierFor(q,found);score+=tier.points;results.push({q:questionText(q),a:found,t:tier.name,p:tier.points,correct:true});const store=readStore();if(tier.points>=35)store.rare=(store.rare||0)+1;saveStore(store);$("feedback").textContent=match.corrected?`ACCEPTED ANSWER: ${found}`:tr("correct");$("feedback").className="feedback good";document.body.classList.add("correct");celebrateCorrect();if(match.corrected)$("answer").value=found;$("answer").disabled=true;$("submitBtn").disabled=true;$("score").textContent=score;
  $("revealAnswer").textContent=found;$("revealTier").textContent=tier.name;$("revealPoints").textContent=`+${tier.points} POINTS`;$("rarityReveal").className="rarity-reveal";$("rarityReveal").setAttribute("aria-hidden","true");
  showRarityCinematic(tier,found);advanceTimer=setTimeout(()=>{hideRarityCinematic();idx++;nextQuestion()},4800)}
 function wrongAnswer(){wrongCount++;if(mode==="daily")timeLeft=Math.max(0,timeLeft-1);renderTimer();$("feedback").textContent=mode==="daily"?tr("wrongTimed"):tr("wrong");$("feedback").className="feedback bad";document.body.classList.remove("wrong");void document.body.offsetWidth;document.body.classList.add("wrong");audio(155,.16,"sawtooth");$("answer").select();if(mode==="daily"&&timeLeft<=0){clearInterval(timerId);recordTimeout()}}
-function recordTimeout(){if(locked)return;locked=true;const q=pool[idx];results.push({q:q.q,a:"No correct answer submitted",t:"NO POINTS",p:0,correct:false});$("feedback").textContent="TIME’S UP!";$("feedback").className="feedback bad";$("answer").disabled=true;$("submitBtn").disabled=true;audio(110,.24,"triangle");setTimeout(()=>{idx++;nextQuestion()},850)}
-function finish(){clearInterval(timerId);show("results");$("finalScore").textContent=score;const daily=mode==="daily";$("resultStamp").textContent=daily?"DAILY CHALLENGE · COMPLETE":"PRACTICE · COMPLETE";$("resultTitle").textContent=score>=350?"Impressive knowledge!":score>=180?"You know more than you think!":"There is always another round.";$("resultCaption").textContent=`You completed ${results.length} questions. ${results.filter(r=>r.correct).length} answered correctly.`;$("resultList").innerHTML=results.map((r,i)=>`<div class="result-row"><div class="result-number">${i+1}</div><div><div class="result-question">${escapeHtml(r.q)}</div><div class="result-answer">${escapeHtml(r.a)}</div><span class="result-tier">${r.t}</span></div><div class="result-points">+${r.p}</div></div>`).join("");const s=readStore();s.best=Math.max(s.best||0,score);s.played=(s.played||0)+1;s.total=(s.total||0)+score;if(daily){s.daily={date:dayKey(),score,results};const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const y=dayKey(yesterday);s.streak=s.lastDay===y?(s.streak||0)+1:1;s.lastDay=dayKey()}saveStore(s);updateStats();audio(520,.2,"triangle");$("againBtn").textContent=daily?"PLAY PRACTICE":"PLAY AGAIN"}
+function recordTimeout(){if(locked)return;locked=true;const q=pool[idx];results.push({q:questionText(q),a:tr("noAnswer"),t:language==="tl"?"WALANG PUNTOS":"NO POINTS",p:0,correct:false});$("feedback").textContent=tr("timeUp");$("feedback").className="feedback bad";$("answer").disabled=true;$("submitBtn").disabled=true;audio(110,.24,"triangle");setTimeout(()=>{idx++;nextQuestion()},850)}
+function finish(){clearInterval(timerId);show("results");$("finalScore").textContent=score;const daily=mode==="daily";$("resultStamp").textContent=daily?tr("resultDaily"):tr("resultPractice");$("resultTitle").textContent=score>=350?tr("impressive"):score>=180?tr("good"):tr("again");$("resultCaption").textContent=`${tr("completed")} ${results.length} ${language==="tl"?"tanong.":"questions."} ${results.filter(r=>r.correct).length} ${tr("correctCount")}`;$("resultList").innerHTML=results.map((r,i)=>`<div class="result-row"><div class="result-number">${i+1}</div><div><div class="result-question">${escapeHtml(r.q)}</div><div class="result-answer">${escapeHtml(r.a)}</div><span class="result-tier">${r.t}</span></div><div class="result-points">+${r.p}</div></div>`).join("");const s=readStore();s.best=Math.max(s.best||0,score);s.played=(s.played||0)+1;s.total=(s.total||0)+score;
+ let runStreak=0,roundBest=0;results.forEach(r=>{runStreak=r.correct?runStreak+1:0;roundBest=Math.max(roundBest,runStreak)});s.bestStreak=Math.max(s.bestStreak||0,roundBest);
+ s.tierCounts=s.tierCounts||{};s.categoryStats=s.categoryStats||{};
+ results.forEach((r,i)=>{if(!r.correct)return;s.tierCounts[r.t]=(s.tierCounts[r.t]||0)+1;const cat=pool[i]?.c||"Other";s.categoryStats[cat]=s.categoryStats[cat]||{correct:0,total:0,points:0};s.categoryStats[cat].correct++;s.categoryStats[cat].total++;s.categoryStats[cat].points+=r.p;});
+ pool.forEach((q,i)=>{if(results[i]?.correct)return;const cat=q.c;s.categoryStats[cat]=s.categoryStats[cat]||{correct:0,total:0,points:0};s.categoryStats[cat].total++;});
+ if(daily){s.daily={date:dayKey(),score,results};const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const y=dayKey(yesterday);s.streak=s.lastDay===y?(s.streak||0)+1:1;s.lastDay=dayKey()}saveStore(s);updateStats();audio(520,.2,"triangle");$("againBtn").textContent=daily?"PLAY PRACTICE":"PLAY AGAIN"}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function quitGame(){clearInterval(timerId);show("home");updateStats()}
 function goHome(){clearInterval(timerId);show("home");updateStats()}
-async function shareResult(){const text=`KRILLION: PHILIPPINES 🇵🇭\n${mode==="daily"?"Daily Challenge":"Practice"}: ${score} points\n${results.filter(r=>r.correct).length}/${results.length} correct answers\nNot every correct answer is common.`;try{if(navigator.share)await navigator.share({title:"Krillion: Pilipinas",text});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);toast("Result copied!")}else toast(text)}catch{}}
+async function shareResult(){const text=`KRILLION: PHILIPPINES 🇵🇭\n${mode==="daily"?"Daily Challenge":"Practice"}: ${score} points\n${results.filter(r=>r.correct).length}/${results.length} correct answers\nNot every correct answer is common.`;try{if(navigator.share)await navigator.share({title:"Krillion: Pilipinas",text});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);toast(tr("scoreCopied"))}else toast(text)}catch{}}
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalOverlay").classList.add("open");$("closeModal").focus()}
 function closeModal(){$("modalOverlay").classList.remove("open")}
-function showLeaderboard(){const s=readStore();openModal("Player Records · Local Only",`<p class="modal-copy">These records are stored in this browser only. This is not a global leaderboard and is not connected to other players yet.</p><div class="leader-line"><span>Personal best</span><strong>${s.best||0}</strong></div><div class="leader-line"><span>Games completed</span><strong>${s.played||0}</strong></div><div class="leader-line"><span>Total points</span><strong>${s.total||0}</strong></div><div class="leader-line"><span>Daily challenge streak</span><strong>${s.streak||0} days</strong></div><div class="coming" style="margin-top:14px"><b>Next stage:</b> a real leaderboard with server-side player submissions, duplicate protection, and shared daily results.</div>`)}
-function showAchievements(){const s=readStore();const a=[{name:"First Steps",desc:"Complete your first game.",ok:s.played>=1},{name:"Regular Player",desc:"Complete five games.",ok:s.played>=5},{name:"Knowledgeable",desc:"Earn 300 points in one game.",ok:s.best>=300},{name:"Cultural Treasure",desc:"Submit an answer worth 85 or 100 points.",ok:s.rare>=1},{name:"Daily Streak",desc:"Complete the Daily Challenge three days in a row.",ok:s.streak>=3}];openModal("Achievements",`<p class="modal-copy">Milestones saved on this device.</p>${a.map(x=>`<div class="leader-line"><span><strong>${x.ok?"✓":"○"} ${x.name}</strong><br><small style="color:#7a8790">${x.desc}</small></span><b style="color:${x.ok?"#287c59":"#9a8c75"}">${x.ok?"UNLOCKED":"LOCKED"}</b></div>`).join("")}`)}
+function showLeaderboard(){const s=readStore();openModal(tr("recordsTitle"),`<p class="modal-copy">${tr("recordsNote")}</p><div class="leader-line"><span>Personal best</span><strong>${s.best||0}</strong></div><div class="leader-line"><span>Games completed</span><strong>${s.played||0}</strong></div><div class="leader-line"><span>Total points</span><strong>${s.total||0}</strong></div><div class="leader-line"><span>Daily challenge streak</span><strong>${s.streak||0} days</strong></div><div class="leader-line"><span>Best answer streak</span><strong>${s.bestStreak||0}</strong></div><div class="leader-line"><span>Rare / Epic / Legendary / Mythic</span><strong>${(s.tierCounts?.RARE||0)+(s.tierCounts?.EPIC||0)+(s.tierCounts?.LEGENDARY||0)+(s.tierCounts?.MYTHIC||0)}</strong></div>${Object.entries(s.categoryStats||{}).map(([cat,v])=>`<div class="leader-line"><span>${escapeHtml(cat)} accuracy</span><strong>${v.total?Math.round(v.correct/v.total*100):0}%</strong></div>`).join("")}<div class="coming" style="margin-top:14px"><b>Next stage:</b> a real leaderboard with server-side player submissions, duplicate protection, and shared daily results.</div>`)}
+function showAchievements(){const s=readStore();const a=language==="tl"?[{name:"Unang Hakbang",desc:"Tapusin ang unang laro.",ok:s.played>=1},{name:"Madalas Maglaro",desc:"Tapusin ang limang laro.",ok:s.played>=5},{name:"Maalam",desc:"Makakuha ng 300 puntos sa isang laro.",ok:s.best>=300},{name:"Yamang Kultural",desc:"Makapagbigay ng bihirang sagot na may 35 puntos o higit pa.",ok:s.rare>=1},{name:"Sunod-sunod na Hamon",desc:"Tapusin ang Daily Challenge nang tatlong araw na sunod-sunod.",ok:s.streak>=3}]:[{name:"First Steps",desc:"Complete your first game.",ok:s.played>=1},{name:"Regular Player",desc:"Complete five games.",ok:s.played>=5},{name:"Knowledgeable",desc:"Earn 300 points in one game.",ok:s.best>=300},{name:"Cultural Treasure",desc:"Submit a rare answer worth 35 points or more.",ok:s.rare>=1},{name:"Daily Streak",desc:"Complete the Daily Challenge three days in a row.",ok:s.streak>=3}];openModal(tr("achievementsTitle"),`<p class="modal-copy">${tr("achievementsNote")}</p>${a.map(x=>`<div class="leader-line"><span><strong>${x.ok?"✓":"○"} ${x.name}</strong><br><small style="color:#7a8790">${x.desc}</small></span><b style="color:${x.ok?"#287c59":"#9a8c75"}">${x.ok?"UNLOCKED":"LOCKED"}</b></div>`).join("")}`)}
 $("cinematicSkip").addEventListener("click",skipCinematic);$("languageBtn").addEventListener("click",()=>{language=language==="en"?"tl":"en";localStorage.setItem("krillion_language",language);applyLanguage();});
-$("soundBtn").addEventListener("click",toggleSound);$("leaderBtn").addEventListener("click",showLeaderboard);$("achieveBtn").addEventListener("click",showAchievements);$("dailyBtn").addEventListener("click",()=>startGame("daily"));$("practiceBtn").addEventListener("click",()=>startGame("practice"));$("barkadaBtn").addEventListener("click",()=>openModal("Friends Mode · Coming Soon",`<p class="modal-copy">Barkada mode is planned for friend challenges, shared results, and friendly competition.</p><div class="coming"><b>This feature is not active yet.</b><br>It needs secure player accounts, shared question sessions, server-side scoring, and duplicate-submission protection. We will not display fake online players or a fake live leaderboard.</div>`));$("submitBtn").addEventListener("click",submitAnswer);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submitAnswer()});$("quitBtn").addEventListener("click",quitGame);$("homeBtn").addEventListener("click",goHome);$("againBtn").addEventListener("click",()=>startGame("practice"));$("shareBtn").addEventListener("click",shareResult);$("closeModal").addEventListener("click",closeModal);$("modalOverlay").addEventListener("click",e=>{if(e.target===$("modalOverlay"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();hideRarityCinematic()}});
+$("soundBtn").addEventListener("click",toggleSound);$("leaderBtn").addEventListener("click",showLeaderboard);$("achieveBtn").addEventListener("click",showAchievements);$("dailyBtn").addEventListener("click",()=>startGame("daily"));$("practiceBtn").addEventListener("click",()=>startGame("practice"));$("barkadaBtn").addEventListener("click",()=>openModal(tr("friendsTitle"),`<p class="modal-copy">${tr("friendsNote")}</p><div class="coming"><b>This feature is not active yet.</b><br>It needs secure player accounts, shared question sessions, server-side scoring, and duplicate-submission protection. We will not display fake online players or a fake live leaderboard.</div>`));$("submitBtn").addEventListener("click",submitAnswer);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submitAnswer()});$("quitBtn").addEventListener("click",quitGame);$("homeBtn").addEventListener("click",goHome);$("againBtn").addEventListener("click",()=>startGame("practice"));$("shareBtn").addEventListener("click",shareResult);$("closeModal").addEventListener("click",closeModal);$("modalOverlay").addEventListener("click",e=>{if(e.target===$("modalOverlay"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();hideRarityCinematic()}});
 applyLanguage();updateStats();
 </script></body></html>
