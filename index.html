@@ -1,1 +1,93 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krillion Pilipinas — Filipino Trivia</title>
+<style>
+:root{--bg:#090d1b;--panel:#121a2e;--panel2:#18233b;--line:#2b3958;--text:#f5f7ff;--muted:#a8b4cf;--gold:#ffd166;--mint:#5ee1b5;--pink:#ff7e9d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3151 0,transparent 38%),radial-gradient(ellipse at 95% 25%,#38204c 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.02em}.flag{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#174b9b 0 50%,#c92f48 50%);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 24px #0005}.pill{border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12px}
+.hero{text-align:center;margin:0 auto 28px;max-width:720px}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,66px);line-height:1.02;margin:12px 0;background:linear-gradient(90deg,#fff,#b9d6ff 55%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0 auto;max-width:540px}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}.card{background:linear-gradient(160deg,#17223aee,#10182bee);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 60px #0003}.label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.13em;text-transform:uppercase}.question{font-size:clamp(25px,4vw,36px);font-weight:850;line-height:1.12;margin:14px 0 10px}.hint{color:var(--muted);font-size:14px;margin:0 0 22px}.answerrow{display:flex;gap:10px}.answerrow input{flex:1;min-width:0;background:#0b1222;border:1px solid #3b4b6d;border-radius:13px;padding:15px 16px;color:white;font:inherit;outline:none}.answerrow input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #5ee1b522}.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-gradient(135deg,#5ee1b5,#3bb9ac);color:#08201c;font-weight:900;font:inherit;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#24324e;color:var(--text);border:1px solid #3a4b6d}.feedback{min-height:52px;margin-top:14px;padding:12px 14px;border-radius:12px;background:#0b1222;color:var(--muted);font-size:14px}.feedback.good{color:var(--mint);border:1px solid #286e60}.feedback.bad{color:#ffb2c2;border:1px solid #784052}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat{background:#0b1222;border:1px solid var(--line);border-radius:15px;padding:15px}.stat strong{display:block;font-size:27px}.stat span{color:var(--muted);font-size:12px}.side h3{margin:4px 0 14px;font-size:16px}.category{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #283652;color:var(--muted);font-size:14px}.category:last-child{border:0}.category b{color:var(--text);font-weight:650}.note{font-size:12px;color:var(--muted);margin-top:18px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.tiny{font-size:12px;color:var(--muted)}.toast{color:var(--gold)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.top{margin-bottom:30px}.card{padding:19px}.side{order:2}.answerrow{flex-direction:column}.btn{width:100%}.bottom{align-items:stretch;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="flag">🇵🇭</div><div>KRILLION <span style="color:var(--gold)">PILIPINAS</span></div></div>
+    <div class="pill">EARLY PROTOTYPE · V0.1</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Think beyond the obvious</div>
+    <h1>How Filipino is your knowledge?</h1>
+    <p>Give a valid Filipino answer. The more unexpected your answer, the more points you can earn.</p>
+  </section>
+  <main class="layout">
+    <section class="card">
+      <div class="label" id="category">CATEGORY · FILIPINO FOOD</div>
+      <div class="question" id="question">Name a Filipino food.</div>
+      <p class="hint" id="hint">Try to think of an answer other players might overlook.</p>
+      <form id="answerForm" class="answerrow">
+        <input id="answer" autocomplete="off" maxlength="60" placeholder="Type your answer…" aria-label="Your answer">
+        <button class="btn" id="submit" type="submit">Submit answer</button>
+      </form>
+      <div class="feedback" id="feedback" aria-live="polite">Your score is waiting. Make your first move.</div>
+      <div class="bottom">
+        <span class="tiny" id="round">ROUND 1</span>
+        <button class="btn secondary" id="next" type="button" disabled>Next question →</button>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="stats">
+        <div class="stat"><strong id="score">0</strong><span>TOTAL POINTS</span></div>
+        <div class="stat"><strong id="streak">0</strong><span>ANSWER STREAK</span></div>
+      </div>
+      <div class="card">
+        <h3>How scoring works</h3>
+        <div class="category"><span>Common answer</span><b>10 pts</b></div>
+        <div class="category"><span>Less common</span><b>25 pts</b></div>
+        <div class="category"><span>Rare answer</span><b>50 pts</b></div>
+        <div class="category"><span>Very rare</span><b>100 pts</b></div>
+        <p class="note">Prototype scoring uses a small hand-built answer list. A real rarity system will need a larger answer bank and player-submission data.</p>
+      </div>
+    </aside>
+  </main>
+  <p class="tiny" style="text-align:center;margin-top:28px">Made for curious Filipinos. This is an early local demo; answers and scores are not yet synced between players.</p>
+</div>
+<script>
+const rounds = [
+ {cat:"FILIPINO FOOD",q:"Name a Filipino food.",hint:"Think beyond adobo and sinigang.",answers:{
+  "adobo":[10,"Common"],"sinigang":[10,"Common"],"lechon":[10,"Common"],"kare-kare":[25,"Less common"],"laing":[25,"Less common"],"pinangat":[50,"Rare"],"kinunot":[100,"Very rare"],"binakol":[50,"Rare"],"kadyos":[50,"Rare"],"piyanggang manok":[100,"Very rare"]," utan bisaya ":[50,"Rare"],"batchoy":[25,"Less common"],"pancit habhab":[50,"Rare"],"tinumis":[100,"Very rare"],"kinilaw":[25,"Less common"]
+ }},
+ {cat:"PHILIPPINE GEOGRAPHY",q:"Name a province in the Philippines.",hint:"Try a province people might forget.",answers:{
+  "cebu":[10,"Common"],"cavite":[10,"Common"],"batanes":[25,"Less common"],"quirino":[50,"Rare"],"siquijor":[25,"Less common"],"romblon":[50,"Rare"],"dinagat islands":[100,"Very rare"],"apayao":[50,"Rare"],"guimaras":[25,"Less common"],"biliran":[50,"Rare"],"sarangani":[50,"Rare"],"camiguin":[25,"Less common"],"kalinga":[25,"Less common"],"marinduque":[50,"Rare"],"aurora":[25,"Less common"]
+ }},
+ {cat:"FILIPINO CULTURE",q:"Name a Philippine festival.",hint:"Think of festivals outside the most famous ones.",answers:{
+  "sinulog":[10,"Common"],"ati-atihan":[10,"Common"],"pahiyas":[25,"Less common"],"kadayawan":[25,"Less common"],"panagbenga":[10,"Common"],"pintados":[50,"Rare"],"kaamulan":[50,"Rare"],"masskara":[25,"Less common"],"ibalong":[50,"Rare"],"lanzones festival":[50,"Rare"],"turumba":[100,"Very rare"],"obando fertility rites":[100,"Very rare"],"tuna festival":[50,"Rare"],"sandugo":[50,"Rare"]
+ }},
+ {cat:"FILIPINO LANGUAGE",q:"Name a Filipino word that is not commonly used.",hint:"A regional or old-fashioned word can work.",answers:{
+  "marahuyo":[50,"Rare"],"alikabok":[10,"Common"],"dapithapon":[25,"Less common"]," gunita ":[50,"Rare"]," salumpuwit ":[100,"Very rare"],"balintataw":[100,"Very rare"],"banaag":[50,"Rare"],"haraya":[50,"Rare"],"silakbo":[25,"Less common"],"pahimakas":[100,"Very rare"],"lumbay":[50,"Rare"]," dalamhati ":[50,"Rare"]
+ }}
+];
+let index=0,score=0,streak=0,answered=false;
+const $=id=>document.getElementById(id);
+function normalize(s){return s.toLocaleLowerCase("en").trim().replace(/[.,!?']/g,"").replace(/\s+/g," ")}
+function render(){
+ const r=rounds[index%rounds.length];$("category").textContent="CATEGORY · "+r.cat;$("question").textContent=r.q;$("hint").textContent=r.hint;$("round").textContent="ROUND "+(index+1);$("answer").value="";$("answer").disabled=false;$("submit").disabled=false;$("next").disabled=true;$("feedback").className="feedback";$("feedback").textContent="Your score is waiting. Make your move.";answered=false;$("answer").focus();
+}
+$("answerForm").addEventListener("submit",e=>{
+ e.preventDefault();if(answered)return;
+ const value=normalize($("answer").value);if(!value){$("feedback").textContent="Type an answer first.";return}
+ const r=rounds[index%rounds.length],entry=Object.entries(r.answers).find(([k])=>normalize(k)===value);
+ if(!entry){streak=0;$("feedback").className="feedback bad";$("feedback").textContent="Not in this prototype's answer bank yet. Try another answer next round.";answered=true}
+ else{const [pts,tier]=entry[1];score+=pts;streak++;$("feedback").className="feedback good";$("feedback").innerHTML=`Accepted! <b>${tier}</b> answer · <b>+${pts} points</b>.`;answered=true}
+ $("score").textContent=score;$("streak").textContent=streak;$("answer").disabled=true;$("submit").disabled=true;$("next").disabled=false;
+});
+$("next").addEventListener("click",()=>{index++;render()});
+render();
+</script>
+</body>
+</html>
