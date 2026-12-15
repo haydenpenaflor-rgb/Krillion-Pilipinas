@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123d70"><meta name="description" content="Krillion: Pilipinas — Filipino-themed rarity trivia. The more unexpected your valid answer, the more points you earn.">
-<title>Krillion: Pilipinas v1.9</title>
+<title>Krillion: Pilipinas v1.11</title>
 <style>
 :root{--navy:#102f56;--blue:#174b83;--blue2:#23669a;--red:#bd3440;--gold:#e7b94f;--gold2:#f6d98d;--cream:#fff8e9;--paper:#fffdf7;--ink:#192b3d;--muted:#6d7b86;--line:#e6d8bb;--green:#287c59;--shadow:0 18px 45px #17365418;--radius:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 8% 12%,#f6e6c7 0,transparent 28%),radial-gradient(circle at 92% 32%,#dce9ed 0,transparent 30%),#f7f3e9}
@@ -151,6 +151,22 @@ body.correct .timer-sun{animation:sunSpin .7s ease}
 .cinematic:not(.active)[data-tier="mythic"] .tier-art{transform:scale(1.16) rotate(18deg)}
 @media(prefers-reduced-motion:reduce){html:not(.motion-on) .cinematic .tier-art,html:not(.motion-on) .cinematic.active .tier-art{transition:none!important;transform:none!important;opacity:1!important}html:not(.motion-on) .cinematic .tier-art *{animation:none!important}}
 html.motion-off *,html.motion-off *:before,html.motion-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* v1.11: reduced-motion must remove movement, never the reveal itself.
+   These elements normally become visible through entrance keyframes; with
+   animations disabled their base opacity would otherwise remain zero. */
+html.motion-off .cinematic.active .cinema-prelude,
+html.motion-off .cinematic.active .cinema-caption,
+html.motion-off .cinematic.active .cinema-cardline,
+html.motion-off .cinematic.active .cinematic-answer,
+html.motion-off .cinematic.active .cinematic-tier,
+html.motion-off .cinematic.active .cinematic-points,
+html.motion-off .cinematic.active .cinematic-stars-label{
+  opacity:1!important;transform:none!important;filter:none!important;
+}
+html.motion-off .cinematic.active .cinema-spotlight{opacity:.65!important}
+html.motion-off .cinematic.active .cinema-orbit{opacity:.45!important;transform:translate(-50%,-50%) scale(1)!important}
+html.motion-off .cinematic.active .cinema-sparks{opacity:.3!important}
+
 </style>
 </head>
 <body>
@@ -164,7 +180,7 @@ html.motion-off *,html.motion-off *:before,html.motion-off *:after{animation:non
  <div class="section-head"><div><div class="eyebrow">YOUR RECORDS</div><h3>Your points</h3></div><button class="soft-btn" id="achieveBtn" type="button">Achievements</button></div>
  <div class="stats-grid"><div class="stat"><small>PERSONAL BEST</small><strong id="bestScore">0</strong></div><div class="stat"><small>GAMES COMPLETED</small><strong id="played">0</strong></div><div class="stat"><small>TOTAL POINTS</small><strong id="totalScore">0</strong></div></div><div class="local-note">Records are saved on this device only. Scores are not shared online yet. Rarity is a provisional estimate until enough player data is available.</div>
  <div class="section-head"><div><div class="eyebrow">RARITY TIERS</div><h3>The rarer the answer, the higher the points</h3></div></div><div class="tier-strip" id="tierGuide"></div>
- <div class="footer" id="footerCopy">A game celebrating the <strong>language, history, culture, and diversity</strong> of the Philippines.<br>KRILLION: PILIPINAS · LOCAL BUILD v1.9</div>
+ <div class="footer" id="footerCopy">A game celebrating the <strong>language, history, culture, and diversity</strong> of the Philippines.<br>KRILLION: PILIPINAS · LOCAL BUILD v1.11</div>
 </section>
 <section id="game" class="screen"><div class="panel game-panel"><div class="game-top"><div class="round-label" id="roundLabel">QUESTION 1 / 7</div><div class="timer-box"><div class="timer-sun" id="timerSun">☀</div><div class="timer" id="timer">25s</div></div><div class="score-box">POINTS <strong id="score">0</strong></div></div><div class="progress"><i id="timebar"></i></div><div class="question-frame"><div class="correct-burst" id="correctBurst" aria-hidden="true"></div><div class="category-tag" id="qcat">FOOD</div><h2 id="question">...</h2><p class="question-tip" id="questionTip">Think beyond the obvious. What valid answer might surprise other players?</p></div><div class="answer-row"><input id="answer" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" maxlength="70" placeholder="Enter your answer..." aria-label="Enter your answer"><button class="submit-btn" id="submitBtn" type="button">SUBMIT</button></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="rarity-reveal" id="rarityReveal" aria-live="polite" aria-hidden="true"><div class="reveal-kicker">YOU FOUND ONE!</div><div class="reveal-answer" id="revealAnswer"></div><div class="reveal-tier" id="revealTier"></div><div class="reveal-points" id="revealPoints"></div><div class="reveal-note" id="revealNote">Rarity is a provisional curated estimate, not measured global answer frequency.</div></div><div class="game-bottom"><button class="back-btn" id="quitBtn" type="button">← Back to Home</button><span class="rule-note" id="ruleNote">Wrong answer: lose 1 second.</span></div><div class="answer-note" id="answerNote">Only one correct answer counts per question. You can try again after an incorrect answer, but the timer penalty applies.</div></div></section>
 <section id="results" class="screen"><div class="panel result-panel"><div class="result-head"><span class="result-stamp" id="resultStamp">YOUR RESULTS</span><h2 id="resultTitle">Well played!</h2><div class="final-score" id="finalScore">0</div><div class="eyebrow">POINTS</div><p class="result-sub" id="resultCaption"></p></div><div class="result-list" id="resultList"></div><div class="result-actions"><button class="primary-btn" id="shareBtn" type="button">SHARE RESULTS</button><button class="secondary-btn" id="againBtn" type="button">PLAY PRACTICE AGAIN</button><button class="secondary-btn" id="homeBtn" type="button">BACK TO HOME</button></div></div></section>
@@ -446,7 +462,7 @@ const QUESTION_TL={
 'Name a common item used during a Filipino household celebration.':'Magbigay ng karaniwang gamit sa pagdiriwang sa tahanang Pilipino.',
 };
 function questionText(q){return language==="tl"?(QUESTION_TL[q.q]||q.q):q.q}
-function applyLanguage(){const tl=language==="tl";document.documentElement.lang=tl?"fil":"en";$("footerCopy").innerHTML=tl?"Isang larong nagdiriwang sa wika, kasaysayan, kultura, at pagkakaiba-iba ng Pilipinas.<br>KRILLION: PILIPINAS · LOCAL BUILD v1.9":"A game celebrating the <strong>language, history, culture, and diversity</strong> of the Philippines.<br>KRILLION: PILIPINAS · LOCAL BUILD v1.9";document.querySelector(".wordmark").textContent="KRILLION: PILIPINAS";$ ("languageBtn").textContent=tl?"FILIPINO ▾":"ENGLISH ▾";$ ("languageBtn").setAttribute("aria-pressed",String(tl));$("soundBtn").textContent=soundOn?tr("soundOn"):tr("soundOff");$("leaderBtn").textContent=tr("records");document.querySelector(".hero-top").textContent=tr("heroTop");document.querySelector(".hero h2").innerHTML=tr("heroTitle");document.querySelector(".hero p").textContent=tr("heroDesc");const modeTitles=document.querySelectorAll(".mode-title");modeTitles[0].textContent=tr("daily");modeTitles[1].textContent=tr("practice");modeTitles[2].textContent=tr("barkada");document.querySelectorAll(".section-head h3")[0].textContent=tr("ready");document.querySelectorAll(".section-head .eyebrow")[0].textContent=tr("chooseGame");document.querySelectorAll(".section-head .eyebrow")[2].textContent=tr("chooseCategory");document.querySelectorAll(".section-head h3")[1].textContent=tr("discover");document.querySelectorAll(".section-head .eyebrow")[4].textContent=tr("yourRecords");document.querySelectorAll(".section-head h3")[2].textContent=tr("yourPoints");document.querySelectorAll(".section-head .eyebrow")[5].textContent=tr("rarity");document.querySelectorAll(".section-head h3")[3].textContent=tr("rarityDesc");$("submitBtn").textContent=tr("submit");$("answer").placeholder=tr("placeholder");$("answer").setAttribute("aria-label",tr("placeholder"));$("closeModal").setAttribute("aria-label",tl?"Isara":"Close");$("questionTip").textContent=tr("tip");$("quitBtn").textContent=tr("back");
+function applyLanguage(){const tl=language==="tl";document.documentElement.lang=tl?"fil":"en";$("footerCopy").innerHTML=tl?"Isang larong nagdiriwang sa wika, kasaysayan, kultura, at pagkakaiba-iba ng Pilipinas.<br>KRILLION: PILIPINAS · LOCAL BUILD v1.11":"A game celebrating the <strong>language, history, culture, and diversity</strong> of the Philippines.<br>KRILLION: PILIPINAS · LOCAL BUILD v1.11";document.querySelector(".wordmark").textContent="KRILLION: PILIPINAS";$ ("languageBtn").textContent=tl?"FILIPINO ▾":"ENGLISH ▾";$ ("languageBtn").setAttribute("aria-pressed",String(tl));$("soundBtn").textContent=soundOn?tr("soundOn"):tr("soundOff");$("leaderBtn").textContent=tr("records");document.querySelector(".hero-top").textContent=tr("heroTop");document.querySelector(".hero h2").innerHTML=tr("heroTitle");document.querySelector(".hero p").textContent=tr("heroDesc");const modeTitles=document.querySelectorAll(".mode-title");modeTitles[0].textContent=tr("daily");modeTitles[1].textContent=tr("practice");modeTitles[2].textContent=tr("barkada");document.querySelectorAll(".section-head h3")[0].textContent=tr("ready");document.querySelectorAll(".section-head .eyebrow")[0].textContent=tr("chooseGame");document.querySelectorAll(".section-head .eyebrow")[2].textContent=tr("chooseCategory");document.querySelectorAll(".section-head h3")[1].textContent=tr("discover");document.querySelectorAll(".section-head .eyebrow")[4].textContent=tr("yourRecords");document.querySelectorAll(".section-head h3")[2].textContent=tr("yourPoints");document.querySelectorAll(".section-head .eyebrow")[5].textContent=tr("rarity");document.querySelectorAll(".section-head h3")[3].textContent=tr("rarityDesc");$("submitBtn").textContent=tr("submit");$("answer").placeholder=tr("placeholder");$("answer").setAttribute("aria-label",tr("placeholder"));$("closeModal").setAttribute("aria-label",tl?"Isara":"Close");$("questionTip").textContent=tr("tip");$("quitBtn").textContent=tr("back");
  const modeDescs=tl?["Pitong tanong. Isang opisyal na puntos para sa araw na ito.","Maglaro nang maraming round. Walang timer at walang bawas sa maling sagot.","Hamunin ang mga kaibigan at magpaligsahan sa puntos."]:["Seven questions. One official daily score.","Play as many rounds as you like. No timer and no penalty. Explore different categories.","Challenge your friends and compete for points."];
  document.querySelectorAll(".mode-desc").forEach((el,i)=>el.textContent=modeDescs[i]);
  document.querySelectorAll(".mode-meta")[0].textContent=tl?"SIMULAN ANG HAMON →":"START DAILY CHALLENGE →";document.querySelectorAll(".mode-meta")[1].textContent=tl?"SIMULAN ANG ENSAYO →":"START PRACTICE →";document.querySelectorAll(".mode-meta")[2].textContent=tl?"MALAPIT NA · ALAMIN →":"COMING SOON · LEARN MORE →";
@@ -1146,6 +1162,45 @@ function tierArtwork(index){
  ];
  return art[index]||art[0];
 }
+function stopTierMotion(){
+ const svg=$("cinematicSymbol").querySelector("svg");
+ if(svg)svg.querySelectorAll("*").forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+}
+function startTierMotion(index){
+ const svg=$("cinematicSymbol").querySelector("svg");
+ if(!svg)return;
+ stopTierMotion();
+ if(!motionOn)return;
+ const run=(selector,keyframes,options={})=>{
+  svg.querySelectorAll(selector).forEach(el=>{
+   try{el.animate(keyframes,{duration:options.duration||1800,iterations:Infinity,direction:options.direction||"normal",easing:options.easing||"ease-in-out",composite:"replace"});}catch{}
+  });
+ };
+ // These are real element animations, not CSS-only declarations. Each tier has
+ // several independently moving SVG parts so motion remains obvious and legible.
+ if(index===0){
+  run(".jeep-body",[{transform:"translateY(0px)"},{transform:"translateY(-8px)"},{transform:"translateY(0px)"}],{duration:850});
+  run(".wheel",[{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}],{duration:900,easing:"linear"});
+  run(".headlight",[{opacity:.35},{opacity:1}],{duration:650});
+ }else if(index===1){
+  run(".parol-core",[{transform:"rotate(0deg)"},{transform:"rotate(180deg)"},{transform:"rotate(360deg)"}],{duration:5000,easing:"linear"});
+  run(".parol-tassel",[{transform:"rotate(-16deg)"},{transform:"rotate(16deg)"}],{duration:900});
+  run(".parol-spark",[{opacity:.25,transform:"scale(.65)"},{opacity:1,transform:"scale(1.3)"}],{duration:700,direction:"alternate"});
+ }else if(index===2){
+  run(".gong",[{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:700});
+  run(".mallet",[{transform:"rotate(-18deg)"},{transform:"rotate(18deg)"},{transform:"rotate(0deg)"}],{duration:700});
+ }else if(index===3){
+  run(".volcano-smoke",[{transform:"translateY(8px) scale(.9)",opacity:.45},{transform:"translateY(-20px) scale(1.18)",opacity:.9}],{duration:1800,direction:"alternate"});
+  run(".lava-flow",[{strokeDashoffset:0,opacity:.6},{strokeDashoffset:-32,opacity:1}],{duration:900,easing:"linear"});
+ }else if(index===4){
+  run(".bird-wing",[{transform:"rotate(-8deg)"},{transform:"rotate(24deg)"},{transform:"rotate(-8deg)"}],{duration:780});
+  run(".bird-tail",[{transform:"rotate(-7deg)"},{transform:"rotate(10deg)"}],{duration:1100});
+ }else if(index===5){
+  run(".sun-rays",[{transform:"rotate(0deg)"},{transform:"rotate(180deg)"},{transform:"rotate(360deg)"}],{duration:12000,easing:"linear"});
+  run(".sun-core",[{filter:"brightness(.9)",transform:"scale(1)"},{filter:"brightness(1.3)",transform:"scale(1.06)"}],{duration:1400});
+  run(".myth-star",[{opacity:.2,transform:"scale(.7)"},{opacity:1,transform:"scale(1.25)"}],{duration:900,direction:"alternate"});
+ }
+}
 function showRarityCinematic(tier,answer){
  const el=$("rarityCinematic"),idx=TIERS.indexOf(tier);clearTimeout(cinemaTimer);
  el.dataset.tier=tier.name.toLowerCase();$("cinematicPrelude").textContent=idx===5?(language==="tl"?"NAGBABAGO ANG KALANGITAN":"THE SKY IS ABOUT TO CHANGE"):idx>=3?(language==="tl"?"ISANG NATATANGING PAGTUKLAS":"A POWERFUL DISCOVERY"):(language==="tl"?"ISANG BAGONG PAGTUKLAS":"A NEW DISCOVERY");
@@ -1154,10 +1209,10 @@ function showRarityCinematic(tier,answer){
  $("cinematicStarsLabel").textContent=language==="tl"?(idx===5?"ISANG KONSTELASYON. ISANG MYTHIC NA SAGOT.":idx===4?"LUMIPAD ANG ISANG ALAMAT.":"PILIPINAS SA BAWAT SAGOT."):(idx===5?"A CONSTELLATION. ONE MYTHIC ANSWER.":idx===4?"A LEGEND HAS TAKEN FLIGHT.":"THE PHILIPPINES, IN EVERY ANSWER.");
  el.setAttribute("aria-label",`${language==="tl"?"Pagpapakita ng antas ng sagot":"Answer rarity reveal"}: ${answer}, ${tier.name}, ${tier.points} ${language==="tl"?"puntos":"points"}`);
  document.querySelector("main").inert=true;$("modalOverlay").inert=true;
- el.classList.remove("active");void el.offsetWidth;el.classList.add("active");el.setAttribute("aria-hidden","false");el.inert=false;$("cinematicSkip").textContent=language==="tl"?"LAMPASAN ANG ANIMASYON ↗":"SKIP REVEAL ↗";$("cinematicSkip").focus();playRaritySound(tier);
+ el.classList.remove("active");void el.offsetWidth;el.classList.add("active");el.setAttribute("aria-hidden","false");el.inert=false;startTierMotion(idx);$("cinematicSkip").textContent=language==="tl"?"LAMPASAN ANG ANIMASYON ↗":"SKIP REVEAL ↗";$("cinematicSkip").focus();playRaritySound(tier);
 }
 function hideRarityCinematic(){
-  const el=$("rarityCinematic");el.classList.remove("active");el.setAttribute("aria-hidden","true");el.inert=true;
+  const el=$("rarityCinematic");stopTierMotion();el.classList.remove("active");el.setAttribute("aria-hidden","true");el.inert=true;
   document.querySelector("main").inert=false;$("modalOverlay").inert=true;
 }
 function skipCinematic(){
@@ -1166,7 +1221,7 @@ function skipCinematic(){
 }
 
 function applyMotionSetting(){document.documentElement.classList.toggle("motion-on",motionOn);document.documentElement.classList.toggle("motion-off",!motionOn);$("motionBtn").textContent=motionOn?"✦ MOTION: ON":"✦ MOTION: OFF";$("motionBtn").setAttribute("aria-pressed",String(motionOn))}
-function toggleMotion(){motionOn=!motionOn;localStorage.setItem("krillion_motion",motionOn?"on":"off");applyMotionSetting()}
+function toggleMotion(){motionOn=!motionOn;localStorage.setItem("krillion_motion",motionOn?"on":"off");applyMotionSetting();if($("rarityCinematic").classList.contains("active")){const i=TIERS.findIndex(t=>t.name.toLowerCase()===$("rarityCinematic").dataset.tier);if(motionOn)startTierMotion(i);else stopTierMotion();}}
 function toggleSound(){soundOn=!soundOn;$("soundBtn").textContent=soundOn?tr("soundOn"):tr("soundOff");$ ("soundBtn").setAttribute("aria-pressed",String(soundOn));if(soundOn)audio(520,.08)}
 function startGame(which){mode=which;const today=dayKey();if(mode==="daily"){const s=readStore();if(s.daily?.date===today){toast(tr("dailyDone"));return}pool=dailyQuestions(today)}else{let choices=BANK.filter(q=>selected==="All"||q.c===selected);if(!choices.length){toast(language==="tl"?"Walang tanong sa kategoryang ito.":"No questions available in this category.");return}pool=seededShuffle(choices,(Math.random()*0xffffffff)>>>0);}
  idx=0;score=0;results=[];wrongCount=0;show("game");nextQuestion()}
