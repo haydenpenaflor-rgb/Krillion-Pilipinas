@@ -289,7 +289,7 @@ html.motion-off .cinematic.active .cinema-sparks{opacity:.2!important;animation:
  .cinematic-points{font-size:clamp(32px,9vw,44px)!important;}
 }
 
-/* v1.16: one strict, centered reveal composition. Overrides legacy layout rules. */
+/* v1.19: one strict, centered reveal composition. Overrides legacy layout rules. */
 .cinematic.active{
   display:flex!important; align-items:stretch!important; justify-content:center!important;
   padding:0!important; overflow:hidden!important;
@@ -393,6 +393,14 @@ html.motion-off .cinematic.active .cinema-sparks{opacity:.2!important;animation:
  .cinematic.active .cinematic-answer,.cinematic.active .cinematic-tier,
  .cinematic.active .cinematic-points,.cinematic.active .cinematic-stars-label{animation:none!important;opacity:1!important;transform:none!important}
 }
+
+
+/* v1.19: narrative scene choreography. The art enters as one composed object. */
+.cinema-symbol{overflow:visible!important}
+.cinema-symbol .tier-art{overflow:visible;display:block;max-width:100%;max-height:100%;}
+.cinema-symbol .scene-art{transform-box:view-box;transform-origin:120px 90px;opacity:1;}
+.cinema-symbol .scene-art *{transform-box:fill-box;transform-origin:center;}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .cinema-symbol .scene-art{opacity:1!important;transform:none!important}}
 
 </style>
 </head>
@@ -1380,12 +1388,55 @@ function playRaritySound(tier){
 }
 function tierArtwork(index){
  const art=[
- `<svg class="tier-art" viewBox="0 0 240 170" aria-hidden="true"><g class="jeep-body"><path d="M24 102h18l12-39h112l22 22h20l9 17v25H24z" fill="#f2c14e" stroke="#fff1c1" stroke-width="4"/><path d="M60 69h35v26H51zM102 69h34v26h-34zM143 69h17l20 26h-37z" fill="#183d62" stroke="#fff" stroke-width="3"/><path d="M25 105h187v14H25z" fill="#bd3440"/><path d="M42 57h113" stroke="#fff0b4" stroke-width="5" stroke-linecap="round"/><path d="M63 51l10-13h62l12 13" fill="none" stroke="#e8b94f" stroke-width="5" stroke-linecap="round"/><circle class="headlight" cx="204" cy="106" r="5" fill="#fff8b5"/><circle cx="33" cy="108" r="5" fill="#fff"/></g><g class="wheel"><circle cx="67" cy="128" r="17" fill="#172638" stroke="#f5e8c8" stroke-width="5"/><circle cx="67" cy="128" r="6" fill="#e6b94f"/><path d="M67 114v28M53 128h28M57 118l20 20M77 118l-20 20" stroke="#fff1cf" stroke-width="2"/></g><g class="wheel"><circle cx="178" cy="128" r="17" fill="#172638" stroke="#f5e8c8" stroke-width="5"/><circle cx="178" cy="128" r="6" fill="#e6b94f"/><path d="M178 114v28M164 128h28M168 118l20 20M188 118l-20 20" stroke="#fff1cf" stroke-width="2"/></g><path d="M20 148h200" stroke="#e8d4a8" stroke-width="3" stroke-linecap="round"/></svg>`,
- `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><g class="parol-core" transform="translate(120 82)"><path d="M0-66 15-17 62-42 29 0 66 16 17 19 28 64 0 30-28 64-17 19-66 16-29 0-62-42-15-17Z" fill="#f4c85c" stroke="#fff0bd" stroke-width="3"/><circle r="25" fill="#f8e5a2" stroke="#fff" stroke-width="3"/><circle r="10" fill="#fff"/></g><path class="parol-tassel" d="M120 115v38m-9-28 9 13 9-13" stroke="#f0b84c" stroke-width="5" stroke-linecap="round" fill="none"/><path class="parol-tassel" d="M48 76l-18 20m162-20 18 20" stroke="#f7d98c" stroke-width="3" fill="none"/><g fill="#fff4c5"><path class="parol-spark" d="M40 27l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="parol-spark" d="M196 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle class="parol-spark" cx="70" cy="145" r="4"/><circle class="parol-spark" cx="178" cy="143" r="4"/></g></svg>`,
- `<svg class="tier-art" viewBox="0 0 240 170" aria-hidden="true"><path d="M32 120h176M45 120V57m150 63V57M45 57h150" fill="none" stroke="#d9b36b" stroke-width="7" stroke-linecap="round"/><path d="M56 62q64-28 128 0" fill="none" stroke="#f5d89c" stroke-width="3"/><g class="gong"><ellipse cx="72" cy="92" rx="19" ry="23" fill="#d69b42" stroke="#ffe5a8" stroke-width="3"/><ellipse cx="72" cy="92" rx="8" ry="10" fill="#f8d88e"/></g><g class="gong"><ellipse cx="120" cy="92" rx="19" ry="23" fill="#bc7831" stroke="#ffe5a8" stroke-width="3"/><ellipse cx="120" cy="92" rx="8" ry="10" fill="#f8d88e"/></g><g class="gong"><ellipse cx="168" cy="92" rx="19" ry="23" fill="#e4b650" stroke="#ffe5a8" stroke-width="3"/><ellipse cx="168" cy="92" rx="8" ry="10" fill="#f8d88e"/></g><g class="mallet"><path d="M87 28l-14 43" stroke="#e8c17b" stroke-width="5" stroke-linecap="round"/><circle cx="89" cy="25" r="8" fill="#f6e1b4"/></g><g class="mallet" style="animation-delay:.55s"><path d="M153 28l14 43" stroke="#e8c17b" stroke-width="5" stroke-linecap="round"/><circle cx="151" cy="25" r="8" fill="#f6e1b4"/></g></svg>`,
- `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><g class="volcano-smoke" fill="#b7b6c3"><ellipse cx="119" cy="31" rx="22" ry="12"/><ellipse cx="139" cy="22" rx="17" ry="10"/><ellipse cx="101" cy="18" rx="14" ry="9"/></g><path d="M20 151 84 59l36-43 36 43 64 92Z" fill="#4b3e50" stroke="#e3c18a" stroke-width="3"/><path d="M84 59l36-43 36 43-17 8-19-26-20 26z" fill="#8a6570"/><path class="lava-flow" d="M120 24 110 65l12 19-14 27 8 35" fill="none" stroke="#ff9a42" stroke-width="7" stroke-linecap="round"/><path d="M20 151h200" stroke="#e9bd78" stroke-width="4" stroke-linecap="round"/><circle cx="105" cy="119" r="4" fill="#ffcf70"/><circle cx="137" cy="99" r="3" fill="#ffcf70"/></svg>`,
- `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><path d="M112 78q-46-47-78-26 25 9 26 36-18-15-35-5 30 42 85 35" fill="#d64a3f" stroke="#f4c86a" stroke-width="4"/><g class="bird-wing"><path d="M116 76q-42-57-80-43 27 16 21 42-17-18-31-5 31 41 91 36" fill="#258a79" stroke="#f4d17a" stroke-width="4"/></g><path d="M110 88q28-31 55-10 22 18 2 43-23 27-55 2z" fill="#e9b94f" stroke="#fff0bd" stroke-width="4"/><path d="M151 87l36-14-17 30z" fill="#cf4c3f" stroke="#f6d88d" stroke-width="3"/><circle cx="149" cy="91" r="4" fill="#172c4b"/><path class="bird-tail" d="M110 118q-34 35-64 23 22-4 24-24-19 17-34 5 24-36 76-28" fill="#347b9a" stroke="#f2cf77" stroke-width="4"/><path d="M130 126v20m17-18v18" stroke="#e9bd63" stroke-width="4" stroke-linecap="round"/><path d="M119 151h42" stroke="#e9bd63" stroke-width="4" stroke-linecap="round"/></svg>`,
- `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><g class="sun-rays" stroke="#f4c75f" stroke-width="8" stroke-linecap="round"><path d="M120 8v24M120 148v24M36 90h24M180 90h24M60 30l17 17M163 133l17 17M180 30l-17 17M77 133l-17 17"/></g><circle class="sun-core" cx="120" cy="90" r="48" fill="#e9a63b" stroke="#ffe9a7" stroke-width="5"/><circle cx="120" cy="90" r="30" fill="#f8d77b"/><g fill="#fff4c5"><path class="myth-star" d="M40 48l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path class="myth-star" d="M196 52l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="myth-star" d="M57 135l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="myth-star" d="M184 132l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></svg>`
+ `<svg class="tier-art" viewBox="0 0 260 175" aria-hidden="true">
+ <g class="scene-art">
+  <g class="jeep-body">
+   <!-- roof rack and destination board -->
+   <path d="M91 39h122M101 32h103M110 32v7m82-7v7" fill="none" stroke="#d9e2e8" stroke-width="3" stroke-linecap="round"/>
+   <path d="M107 45h105l8 13H99z" fill="#173e60" stroke="#f7d98c" stroke-width="3"/>
+   <text x="159" y="55" text-anchor="middle" font-size="8" font-weight="900" letter-spacing="1.1" fill="#fff1bd">PILIPINAS</text>
+   <!-- passenger cabin, tall open windows -->
+   <path d="M91 59 104 48h105l19 21v54H88z" fill="#e7b944" stroke="#fff0c4" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M108 61h28v35h-28zM143 61h28v35h-28zM178 61h27l17 35h-44z" fill="#153b5d" stroke="#fff0c4" stroke-width="3"/>
+   <path d="M139 59v40m35-40v40" stroke="#f8df9c" stroke-width="3"/>
+   <!-- long front hood and sloped windshield -->
+   <path d="M88 68 75 58H48L31 75l-8 33h69z" fill="#d94a42" stroke="#fff0c4" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M76 61 66 83H39l12-20z" fill="#153b5d" stroke="#fff0c4" stroke-width="3"/>
+   <path d="M28 91h61v17H24z" fill="#f1c34e" stroke="#fff0c4" stroke-width="2.5"/>
+   <!-- chrome grille, round headlights, bumper -->
+   <path d="M24 92h14v18H24z" fill="#dce6e9" stroke="#fff" stroke-width="2"/>
+   <path d="M29 95v12m5-12v12" stroke="#637887" stroke-width="1.5"/>
+   <circle class="headlight" cx="27" cy="87" r="6" fill="#fff4c5" stroke="#fff" stroke-width="2"/>
+   <path d="M18 112h72m-69 4h67" stroke="#dce6e9" stroke-width="4" stroke-linecap="round"/>
+   <!-- colorful hand-painted side panel and chrome trim -->
+   <path d="M96 101h119v15H96z" fill="#1c6b69" stroke="#f9e4ad" stroke-width="2"/>
+   <path d="m105 108 8-5 8 5-8 5zm28 0 8-5 8 5-8 5zm28 0 8-5 8 5-8 5zm28 0 8-5 8 5-8 5z" fill="#f4d37b"/>
+   <path d="M91 122h139" stroke="#f6e5bd" stroke-width="3"/>
+   <path d="M93 127h135" stroke="#c6d2d7" stroke-width="2"/>
+   <!-- rear step and fenders -->
+   <path d="M218 116h17v8h-17" fill="#dce6e9" stroke="#fff" stroke-width="2"/>
+   <path d="M50 127q25-28 51 0m78 0q27-28 53 0" fill="none" stroke="#f3d58b" stroke-width="4"/>
+  </g>
+  <g class="wheel">
+   <circle cx="76" cy="130" r="18" fill="#172638" stroke="#e8edf0" stroke-width="5"/>
+   <circle cx="76" cy="130" r="9" fill="#b7c5ca" stroke="#f7d98c" stroke-width="2"/>
+   <circle cx="76" cy="130" r="3" fill="#f4c85c"/>
+   <path d="M76 122v16m-8-8h16m-14-6 12 12m0-12-12 12" stroke="#fff4d4" stroke-width="1.5"/>
+  </g>
+  <g class="wheel">
+   <circle cx="194" cy="130" r="18" fill="#172638" stroke="#e8edf0" stroke-width="5"/>
+   <circle cx="194" cy="130" r="9" fill="#b7c5ca" stroke="#f7d98c" stroke-width="2"/>
+   <circle cx="194" cy="130" r="3" fill="#f4c85c"/>
+   <path d="M194 122v16m-8-8h16m-14-6 12 12m0-12-12 12" stroke="#fff4d4" stroke-width="1.5"/>
+  </g>
+  <path d="M10 151h240" stroke="#d7c49a" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+ </g>
+</svg>`,
+ `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><g class="scene-art"><g transform="translate(120 82)"><g class="parol-core"><path d="M0-66 15-17 62-42 29 0 66 16 17 19 28 64 0 30-28 64-17 19-66 16-29 0-62-42-15-17Z" fill="#f4c85c" stroke="#fff0bd" stroke-width="3"/><circle r="25" fill="#f8e5a2" stroke="#fff" stroke-width="3"/><circle r="10" fill="#fff"/></g></g><path class="parol-tassel" d="M120 115v38m-9-28 9 13 9-13" stroke="#f0b84c" stroke-width="5" stroke-linecap="round" fill="none"/><path class="parol-tassel" d="M48 76l-18 20m162-20 18 20" stroke="#f7d98c" stroke-width="3" fill="none"/><g fill="#fff4c5"><path class="parol-spark" d="M40 27l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="parol-spark" d="M196 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle class="parol-spark" cx="70" cy="145" r="4"/><circle class="parol-spark" cx="178" cy="143" r="4"/></g></g></svg>`,
+ `<svg class="tier-art" viewBox="0 0 240 170" aria-hidden="true"><g class="scene-art"><path d="M32 120h176M45 120V57m150 63V57M45 57h150" fill="none" stroke="#d9b36b" stroke-width="7" stroke-linecap="round"/><path d="M56 62q64-28 128 0" fill="none" stroke="#f5d89c" stroke-width="3"/><g class="gong"><ellipse cx="72" cy="92" rx="19" ry="23" fill="#d69b42" stroke="#ffe5a8" stroke-width="3"/><ellipse cx="72" cy="92" rx="8" ry="10" fill="#f8d88e"/></g><g class="gong"><ellipse cx="120" cy="92" rx="19" ry="23" fill="#bc7831" stroke="#ffe5a8" stroke-width="3"/><ellipse cx="120" cy="92" rx="8" ry="10" fill="#f8d88e"/></g><g class="gong"><ellipse cx="168" cy="92" rx="19" ry="23" fill="#e4b650" stroke="#ffe5a8" stroke-width="3"/><ellipse cx="168" cy="92" rx="8" ry="10" fill="#f8d88e"/></g><g class="mallet"><path d="M87 28l-14 43" stroke="#e8c17b" stroke-width="5" stroke-linecap="round"/><circle cx="89" cy="25" r="8" fill="#f6e1b4"/></g><g class="mallet" style="animation-delay:.55s"><path d="M153 28l14 43" stroke="#e8c17b" stroke-width="5" stroke-linecap="round"/><circle cx="151" cy="25" r="8" fill="#f6e1b4"/></g></g></svg>`,
+ `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><g class="scene-art"><g class="volcano-smoke" fill="#b7b6c3"><ellipse cx="119" cy="31" rx="22" ry="12"/><ellipse cx="139" cy="22" rx="17" ry="10"/><ellipse cx="101" cy="18" rx="14" ry="9"/></g><path d="M20 151 84 59l36-43 36 43 64 92Z" fill="#4b3e50" stroke="#e3c18a" stroke-width="3"/><path d="M84 59l36-43 36 43-17 8-19-26-20 26z" fill="#8a6570"/><path class="lava-flow" d="M120 24 110 65l12 19-14 27 8 35" fill="none" stroke="#ff9a42" stroke-width="7" stroke-linecap="round"/><path d="M20 151h200" stroke="#e9bd78" stroke-width="4" stroke-linecap="round"/><circle cx="105" cy="119" r="4" fill="#ffcf70"/><circle cx="137" cy="99" r="3" fill="#ffcf70"/></g></svg>`,
+ `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><g class="scene-art"><path d="M112 78q-46-47-78-26 25 9 26 36-18-15-35-5 30 42 85 35" fill="#d64a3f" stroke="#f4c86a" stroke-width="4"/><g class="bird-wing"><path d="M116 76q-42-57-80-43 27 16 21 42-17-18-31-5 31 41 91 36" fill="#258a79" stroke="#f4d17a" stroke-width="4"/></g><path d="M110 88q28-31 55-10 22 18 2 43-23 27-55 2z" fill="#e9b94f" stroke="#fff0bd" stroke-width="4"/><path d="M151 87l36-14-17 30z" fill="#cf4c3f" stroke="#f6d88d" stroke-width="3"/><circle cx="149" cy="91" r="4" fill="#172c4b"/><path class="bird-tail" d="M110 118q-34 35-64 23 22-4 24-24-19 17-34 5 24-36 76-28" fill="#347b9a" stroke="#f2cf77" stroke-width="4"/><path d="M130 126v20m17-18v18" stroke="#e9bd63" stroke-width="4" stroke-linecap="round"/><path d="M119 151h42" stroke="#e9bd63" stroke-width="4" stroke-linecap="round"/></g></svg>`,
+ `<svg class="tier-art" viewBox="0 0 240 180" aria-hidden="true"><g class="scene-art"><g class="sun-rays" stroke="#f4c75f" stroke-width="8" stroke-linecap="round"><path d="M120 8v24M120 148v24M36 90h24M180 90h24M60 30l17 17M163 133l17 17M180 30l-17 17M77 133l-17 17"/></g><circle class="sun-core" cx="120" cy="90" r="48" fill="#e9a63b" stroke="#ffe9a7" stroke-width="5"/><circle cx="120" cy="90" r="30" fill="#f8d77b"/><g fill="#fff4c5"><path class="myth-star" d="M40 48l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path class="myth-star" d="M196 52l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="myth-star" d="M57 135l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="myth-star" d="M184 132l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></g></svg>`
  ];
  return art[index]||art[0];
 }
@@ -1398,84 +1449,39 @@ function startTierMotion(index){
  const svg=$("cinematicSymbol").querySelector("svg");
  if(!svg||!motionOn)return;
  stopTierMotion();
- const animate=(selector,frames,options={})=>{
-  const el=svg.querySelector(selector);
+ const scene=svg.querySelector(".scene-art");
+ if(!scene)return;
+ const play=(el,frames,opts={})=>{
   if(!el)return;
-  try{
-   el.animate(frames,{
-    duration:options.duration||900,
-    delay:options.delay||0,
-    iterations:1,
-    easing:options.easing||"cubic-bezier(.2,.75,.25,1)",
-    fill:"both"
-   });
-  }catch(error){console.error("KRILLION motion failed:",selector,error);}
- };
- // A single readable action per symbol, followed by a quiet resting pose.
- // SVG transforms are anchored to each part so nothing flies around its canvas.
- svg.querySelectorAll("*").forEach(el=>{
   el.style.transformBox="fill-box";
-  el.style.transformOrigin="center";
- });
- if(index===0){ // Jeepney settles onto the road; wheels turn only once.
-  animate(".jeep-body",[
-   {transform:"translateY(-9px)"},
-   {transform:"translateY(2px)",offset:.68},
-   {transform:"translateY(0px)"}
-  ],{duration:850});
-  svg.querySelectorAll(".wheel").forEach((el,i)=>{
-   try{el.animate([{transform:"rotate(-35deg)"},{transform:"rotate(0deg)"}],{duration:650,delay:500+i*90,easing:"ease-out",fill:"both",iterations:1});}catch(e){}
-  });
- }else if(index===1){ // Parol opens with one slow, small sway.
-  animate(".parol-core",[
-   {transform:"rotate(-16deg) scale(.88)",opacity:.75},
-   {transform:"rotate(5deg) scale(1.035)",opacity:1,offset:.72},
-   {transform:"rotate(0deg) scale(1)"}
-  ],{duration:1100});
-  animate(".parol-tassel",[
-   {transform:"rotate(-8deg)"},{transform:"rotate(4deg)"},{transform:"rotate(0deg)"}
-  ],{duration:850,delay:650});
- }else if(index===2){ // Two deliberate mallet taps; each gong answers once.
-  const mallets=svg.querySelectorAll(".mallet");
-  mallets.forEach((el,i)=>{
-   try{el.animate([
-    {transform:"rotate(0deg)"},
-    {transform:"rotate(-19deg)",offset:.42},
-    {transform:"rotate(3deg)",offset:.68},
-    {transform:"rotate(0deg)"}
-   ],{duration:720,delay:250+i*520,easing:"ease-in-out",fill:"both",iterations:1});}catch(e){}
-  });
-  svg.querySelectorAll(".gong").forEach((el,i)=>{
-   try{el.animate([{transform:"scale(1)"},{transform:"scale(1.07)",offset:.45},{transform:"scale(1)"}],{duration:520,delay:720+i*520,easing:"ease-out",fill:"both",iterations:1});}catch(e){}
-  });
- }else if(index===3){ // Mayon's smoke rises once; lava brightens and settles.
-  animate(".volcano-smoke",[
-   {transform:"translateY(9px) scale(.94)",opacity:.35},
-   {transform:"translateY(-7px) scale(1.03)",opacity:.82},
-   {transform:"translateY(-4px) scale(1)",opacity:.68}
-  ],{duration:1500,delay:180});
-  animate(".lava-flow",[{opacity:.55},{opacity:1},{opacity:.82}],{duration:950,delay:650});
- }else if(index===4){ // Sarimanok gives one measured wing beat; tail follows.
-  animate(".bird-wing",[
-   {transform:"rotate(-8deg)"},
-   {transform:"rotate(12deg)",offset:.52},
-   {transform:"rotate(0deg)"}
-  ],{duration:1050,delay:180});
-  animate(".bird-tail",[
-   {transform:"rotate(-5deg)"},{transform:"rotate(5deg)"},{transform:"rotate(0deg)"}
-  ],{duration:900,delay:620});
- }else if(index===5){ // Mythic sun expands; rays make one restrained turn.
-  animate(".sun-core",[
-   {transform:"scale(.82)",opacity:.72},
-   {transform:"scale(1.06)",opacity:1,offset:.72},
-   {transform:"scale(1)"}
-  ],{duration:1150,delay:120});
-  animate(".sun-rays",[
-   {transform:"rotate(-8deg)"},
-   {transform:"rotate(8deg)"},
-   {transform:"rotate(0deg)"}
-  ],{duration:1500,delay:180});
-  svg.querySelector(".myth-star")?.animate([{opacity:.3},{opacity:1},{opacity:.65}],{duration:900,delay:850,fill:"both",iterations:1});
+  el.style.transformOrigin=opts.origin||"center";
+  try{return el.animate(frames,{duration:opts.duration||1100,delay:opts.delay||0,iterations:1,easing:opts.easing||"cubic-bezier(.22,.72,.22,1)",fill:"both"});}
+  catch(err){console.error("KRILLION scene animation failed",err);}
+ };
+ // Every scene enters from a meaningful direction and lands at its designed resting position.
+ // The whole illustration travels as one unit; internal movement begins only as it arrives.
+ const entrances=[
+  [{transform:"translate(185px, 0)" ,opacity:0},{transform:"translate(0, 0)",opacity:1}],       // jeepney drives in from the road
+  [{transform:"translate(0, -125px) scale(.92)",opacity:0},{transform:"translate(0, 0) scale(1)",opacity:1}], // parol is lowered into view
+  [{transform:"translate(0, 95px)",opacity:0},{transform:"translate(0, 0)",opacity:1}],        // kulintang is brought up into view
+  [{transform:"translate(0, 75px) scale(.96)",opacity:0},{transform:"translate(0, 0) scale(1)",opacity:1}], // mountain rises through haze
+  [{transform:"translate(-155px, 20px) scale(.94)",opacity:0},{transform:"translate(0, 0) scale(1)",opacity:1}], // bird flies in from the left
+  [{transform:"translate(0, 105px) scale(.82)",opacity:0},{transform:"translate(0, 0) scale(1)",opacity:1}]  // sun rises to its final place
+ ];
+ const entrance=play(scene,entrances[index],{duration:[1250,1050,900,1300,1150,1400][index],delay:100});
+ const later=(fn,delay)=>{if(!entrance)return;entrance.finished.then(()=>{if(!motionOn||!$("rarityCinematic").classList.contains("active"))return;setTimeout(()=>{if(motionOn&&$("rarityCinematic").classList.contains("active"))fn();},delay);}).catch(()=>{});};
+ if(index===0){
+  later(()=>{svg.querySelectorAll(".wheel").forEach(w=>play(w,[{transform:"rotate(-270deg)"},{transform:"rotate(0deg)"}],{duration:1150,origin:"center"}));play(svg.querySelector(".jeep-body"),[{transform:"translateY(-2px)"},{transform:"translateY(0)"}],{duration:360});},720);
+ }else if(index===1){
+  later(()=>{play(svg.querySelector(".parol-core"),[{transform:"rotate(-7deg)"},{transform:"rotate(4deg)"},{transform:"rotate(0deg)"}],{duration:950,origin:"50% 50%"});svg.querySelectorAll(".parol-tassel").forEach((t,i)=>play(t,[{transform:"rotate(-5deg)"},{transform:"rotate(4deg)"},{transform:"rotate(0deg)"}],{duration:850,delay:i*100,origin:"50% 0%"}));},650);
+ }else if(index===2){
+  later(()=>{const mallets=svg.querySelectorAll(".mallet"),gongs=svg.querySelectorAll(".gong");mallets.forEach((m,i)=>play(m,[{transform:"rotate(0deg)"},{transform:"rotate(-23deg)"},{transform:"rotate(3deg)"},{transform:"rotate(0deg)"}],{duration:570,delay:i*470,origin:"50% 100%"}));gongs.forEach((g,i)=>play(g,[{transform:"scale(1)"},{transform:"scale(1.075)"},{transform:"scale(1)"}],{duration:330,delay:470+i*470}));},560);
+ }else if(index===3){
+  later(()=>{play(svg.querySelector(".volcano-smoke"),[{transform:"translateY(4px) scale(.92)",opacity:.45},{transform:"translateY(-14px) scale(1.06)",opacity:.85},{transform:"translateY(-18px) scale(1.1)",opacity:.15}],{duration:1850});play(svg.querySelector(".lava-flow"),[{opacity:.5},{opacity:1},{opacity:.78}],{duration:900});},760);
+ }else if(index===4){
+  later(()=>{play(svg.querySelector(".bird-wing"),[{transform:"rotate(-4deg)"},{transform:"rotate(16deg)"},{transform:"rotate(0deg)"}],{duration:900,origin:"80% 80%"});play(svg.querySelector(".bird-tail"),[{transform:"rotate(-3deg)"},{transform:"rotate(5deg)"},{transform:"rotate(0deg)"}],{duration:800,delay:260,origin:"85% 20%"});},650);
+ }else if(index===5){
+  later(()=>{play(svg.querySelector(".sun-rays"),[{transform:"rotate(-12deg)"},{transform:"rotate(0deg)"}],{duration:1150});play(svg.querySelector(".sun-core"),[{transform:"scale(.94)"},{transform:"scale(1.045)"},{transform:"scale(1)"}],{duration:850});},720);
  }
 }
 function showRarityCinematic(tier,answer){
